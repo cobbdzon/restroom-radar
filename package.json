@@ -33,7 +33,7 @@
     "turbo"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "bun-types": "latest",
     "turbo": "^2.11.13"
   },
@@ -41,6 +41,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "hono": "^4.13.19"
+    "hono": "^4.13.22"
   }
 }
