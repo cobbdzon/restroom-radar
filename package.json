@@ -41,6 +41,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "hono": "^4.13.22"
+    "hono": "^4.13.23"
   }
 }
