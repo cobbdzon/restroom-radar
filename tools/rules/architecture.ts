@@ -328,6 +328,130 @@ export const architectureRules: RuleCheck[] = [
 		],
 	},
 	{
+		id: "arch.seo-meta",
+		source: "SEO / social embeds",
+		statement:
+			"The static shell ships complete description, Open Graph, Twitter, canonical, JSON-LD, 1200x630 OG image, apple touch icon, and build-time robots/sitemap generation.",
+		check(repo) {
+			const violations: string[] = [];
+			const html = repo.read("client/index.html");
+			const requiredSnippets: Array<[string, string]> = [
+				['meta description', 'name="description"'],
+				['robots meta', 'name="robots"'],
+				['og:title', 'property="og:title"'],
+				['og:description', 'property="og:description"'],
+				['og:url', 'property="og:url"'],
+				[
+					'og:image',
+					'property="og:image" content="__SITE_URL__/og-image.png"',
+				],
+				['og:image:width', 'property="og:image:width" content="1200"'],
+				['og:image:height', 'property="og:image:height" content="630"'],
+				['og:image:alt', 'property="og:image:alt"'],
+				['twitter:card', 'name="twitter:card" content="summary_large_image"'],
+				['twitter:title', 'name="twitter:title"'],
+				['twitter:description', 'name="twitter:description"'],
+				[
+					'twitter:image',
+					'name="twitter:image" content="__SITE_URL__/og-image.png"',
+				],
+				['twitter:image:alt', 'name="twitter:image:alt"'],
+				[
+					'canonical link',
+					'<link rel="canonical" href="__SITE_URL__/" />',
+				],
+				['JSON-LD WebSite', '"@type":"WebSite"'],
+			];
+			for (const [name, needle] of requiredSnippets) {
+				if (!html.includes(needle)) {
+					violations.push(`index.html missing ${name}`);
+				}
+			}
+			if (!html.includes("<noscript>")) {
+				violations.push("index.html missing noscript fallback content");
+			}
+			for (const asset of [
+				"client/public/og-image.svg",
+				"client/public/og-image.png",
+				"client/public/apple-touch-icon.png",
+			]) {
+				if (!repo.exists(asset)) {
+					violations.push(`missing ${asset}`);
+				}
+			}
+			const ogSvg = repo.exists("client/public/og-image.svg")
+				? repo.read("client/public/og-image.svg")
+				: "";
+			if (!ogSvg.includes('viewBox="0 0 1200 630"')) {
+				violations.push("og-image.svg must use a 1200x630 viewBox");
+			}
+			if (!ogSvg.includes("<title")) {
+				violations.push("og-image.svg must expose a title");
+			}
+			const vite = repo.read("client/vite.config.ts");
+			for (const needle of [
+				"robots.txt",
+				"sitemap.xml",
+				"ABSOLUTE_URL_LINES",
+				"VITE_SITE_URL",
+			]) {
+				if (!vite.includes(needle)) {
+					violations.push(`vite.config.ts missing ${needle}`);
+				}
+			}
+			const seo = repo.exists("client/src/lib/seo.ts")
+				? repo.read("client/src/lib/seo.ts")
+				: "";
+			if (
+				!seo.includes("applyRouteSeo") ||
+				!seo.includes("og:title") ||
+				!seo.includes('link[rel="canonical"]')
+			) {
+				violations.push("client/src/lib/seo.ts missing route SEO sync");
+			}
+			if (
+				!repo
+					.read("client/src/routes/__root.tsx")
+					.includes("applyRouteSeo(pathname)")
+			) {
+				violations.push("__root.tsx must apply route SEO on navigation");
+			}
+			return violations;
+		},
+		mutations: [
+			{
+				name: "drop the OG image alt text",
+				apply: (repo) => ({
+					"client/index.html": replaceOnce(
+						repo.read("client/index.html"),
+						'\n    <meta\n      property="og:image:alt"\n      content="Restroom Radar cover sheet showing a sample rating card for Main All-Gender 3F at Mapúa Intramuros."\n    />',
+						"",
+					),
+				}),
+			},
+			{
+				name: "drop the Twitter image tag",
+				apply: (repo) => ({
+					"client/index.html": replaceOnce(
+						repo.read("client/index.html"),
+						'    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />\n',
+						"",
+					),
+				}),
+			},
+			{
+				name: "use a non-1200x630 OG image canvas",
+				apply: (repo) => ({
+					"client/public/og-image.svg": replaceOnce(
+						repo.read("client/public/og-image.svg"),
+						'viewBox="0 0 1200 630"',
+						'viewBox="0 0 1200 600"',
+					),
+				}),
+			},
+		],
+	},
+	{
 		id: "arch.icon-imports",
 		source: "README Icons",
 		statement:

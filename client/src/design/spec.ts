@@ -62,7 +62,12 @@ export const DESIGN_SPEC = {
 	minFontSizeRem: 0.5625,
 	maxContentWidthRem: 76,
 	breakpointsRem: [70, 63.999, 62, 60, 48, 40, 36, 34] as const,
-	pageTitles: ["Restroom Radar", "Directory", "About", "Contact"] as const,
+	pageTitles: [
+		"Restroom Radar — Campus restroom ratings at Mapúa Intramuros",
+		"Restroom Directory — Restroom Radar",
+		"About — Restroom Radar",
+		"Contact — Restroom Radar",
+	] as const,
 	ratingScale: { min: 1, max: 5, step: 0.5 } as const,
 	scoreTiers: { high: 4, mid: 3 } as const,
 	buildingMeta: {

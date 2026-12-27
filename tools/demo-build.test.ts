@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, repo } from "./lib/repo";
 
@@ -31,4 +31,12 @@ test("arch.demo-bundle: built client contains mock data but no server/API code",
 		).toBe(false);
 	}
 	expect(bundles.includes("West Men's 3F Lounge")).toBe(true);
+	expect(indexHtml.includes("__SITE_URL__")).toBe(false);
+	expect(indexHtml.includes("/og-image.png")).toBe(true);
+	expect(indexHtml.includes('"@type":"WebSite"')).toBe(true);
+	expect(existsSync(join(ROOT, "client/dist/og-image.png"))).toBe(true);
+	expect(existsSync(join(ROOT, "client/dist/apple-touch-icon.png"))).toBe(
+		true,
+	);
+	expect(existsSync(join(ROOT, "client/dist/robots.txt"))).toBe(true);
 }, 60_000);

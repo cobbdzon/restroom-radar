@@ -39,9 +39,6 @@ export const Route = createFileRoute("/directory")({
 	search: {
 		middlewares: [stripSearchParams(DEFAULT_DIRECTORY_SEARCH)],
 	},
-	head: () => ({
-		meta: [{ title: "Directory" }],
-	}),
 	component: RouteComponent,
 });
 

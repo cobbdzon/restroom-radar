@@ -12,9 +12,6 @@ import {
 } from "../features/restrooms/types";
 
 export const Route = createFileRoute("/about")({
-	head: () => ({
-		meta: [{ title: "About" }],
-	}),
 	component: RouteComponent,
 });
 

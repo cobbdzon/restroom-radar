@@ -5,9 +5,6 @@ import { TitleBlock } from "../components/TitleBlock";
 import { directoryLinkSearch } from "../features/restrooms/directory/searchParams";
 
 export const Route = createFileRoute("/contact")({
-	head: () => ({
-		meta: [{ title: "Contact" }],
-	}),
 	component: RouteComponent,
 });
 

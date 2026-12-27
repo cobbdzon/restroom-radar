@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Restroom Radar — campus restroom ratings at Mapúa Intramuros</title>
+  <desc id="og-desc">A drafting-sheet cover image with the Restroom Radar title and a sample restroom rating card for Main All-Gender 3F.</desc>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Overpass:wght@400;600;700&amp;display=swap");
+    .display { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; }
+    .body { font-family: "Overpass", "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; }
+    .emoji { font-family: "Noto Color Emoji", "Twemoji", sans-serif; }
+  </style>
+  <defs>
+    <pattern id="grid-minor" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#15242c" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="240" height="240" patternUnits="userSpaceOnUse">
+      <path d="M240 0H0V240" fill="none" stroke="#15242c" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <clipPath id="poop-clip">
+      <rect x="912" y="334" width="12" height="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- Drafting paper -->
+  <rect width="1200" height="630" fill="#f0efe9"/>
+  <rect width="1200" height="630" fill="url(#grid-major)"/>
+  <rect width="1200" height="630" fill="url(#grid-minor)"/>
+
+  <!-- Sheet shadow and frame -->
+  <rect x="56" y="56" width="1104" height="534" fill="#c1cac9"/>
+  <rect x="48" y="48" width="1104" height="534" fill="#fbfaf5" stroke="#15242c" stroke-width="2"/>
+  <path d="M48 48h1104" stroke="#15242c" stroke-width="4"/>
+
+  <!-- Sheet strip -->
+  <path d="M48 92h1104" stroke="#15242c" stroke-width="1"/>
+  <text x="72" y="74" class="mono" font-size="12" font-weight="600" letter-spacing="1.2" fill="#15242c">RR–01 · COVER SHEET</text>
+  <text x="600" y="74" class="mono" font-size="11" font-weight="500" letter-spacing="1" text-anchor="middle" fill="#47565d">MAPÚA INTRAMUROS · AS-BUILT</text>
+  <text x="1128" y="74" class="mono" font-size="11" font-weight="500" letter-spacing="1" text-anchor="end" fill="#47565d">REV B</text>
+
+  <!-- Cover copy -->
+  <rect x="72" y="118" width="36" height="36" fill="#a6192e"/>
+  <g transform="translate(80 126) scale(0.8333)" fill="none" stroke="#fbfaf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/>
+    <path d="M4 6h.01"/>
+    <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/>
+    <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/>
+    <path d="M12 18h.01"/>
+    <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/>
+    <circle cx="12" cy="12" r="2"/>
+    <path d="m13.41 10.59 5.66-5.66"/>
+  </g>
+  <text x="120" y="142" class="mono" font-size="11" font-weight="600" letter-spacing="1.1" fill="#a6192e">MAPÚA INTRAMUROS · CAMPUS RESTROOM RATINGS</text>
+
+  <text x="68" y="260" class="display" font-size="122" letter-spacing="-0.5" fill="#15242c">Restroom</text>
+  <text x="68" y="368" class="display" font-size="122" letter-spacing="-0.5" fill="#15242c">Radar<tspan fill="#a6192e">.</tspan></text>
+
+  <text x="72" y="420" class="body" font-size="29" font-weight="700" fill="#15242c">Find the best restroom on campus.</text>
+  <text x="72" y="458" class="body" font-size="17" fill="#47565d">Student ratings for every restroom at Mapúa University, Intramuros.</text>
+  <text x="72" y="482" class="body" font-size="17" fill="#47565d">Check the building, the floor, and what you're walking into before you go.</text>
+
+  <path d="M72 518h656" stroke="#c1cac9" stroke-width="1"/>
+  <text x="72" y="550" class="mono" font-size="11" font-weight="600" letter-spacing="1.1" fill="#15242c">11 RESTROOMS · 4 BUILDINGS · 64 STUDENT REVIEWS</text>
+
+  <!-- Sample card panel -->
+  <rect x="772" y="93" width="379" height="488" fill="#12262f"/>
+  <text x="798" y="128" class="mono" font-size="11" font-weight="600" letter-spacing="1.1" fill="#ff9aa5">SAMPLE CARD · RR–02</text>
+
+  <rect x="798" y="146" width="326" height="280" fill="#fbfaf5" stroke="#15242c" stroke-width="1"/>
+  <rect x="798" y="146" width="4" height="280" fill="#a6192e"/>
+  <rect x="798" y="146" width="326" height="38" fill="#e5e7e2"/>
+  <path d="M802 184h322" stroke="#15242c" stroke-width="2"/>
+  <text x="818" y="171" class="mono" font-size="14" font-weight="600" letter-spacing="0.8" fill="#15242c">MA302</text>
+  <text x="1108" y="170" class="mono" font-size="10" font-weight="500" letter-spacing="0.6" text-anchor="end" fill="#47565d">MAIN · FL 3</text>
+
+  <text x="816" y="222" class="display" font-size="34" font-weight="700" letter-spacing="0.1" fill="#15242c">Main All-Gender 3F</text>
+  <text x="816" y="247" class="mono" font-size="11" font-weight="500" fill="#47565d">5 stalls · PWD accessible</text>
+
+  <rect x="816" y="266" width="94" height="42" fill="#2f6b4f"/>
+  <text x="826" y="294" class="emoji" font-size="12">💩</text>
+  <text x="843" y="294" class="mono" font-size="20" font-weight="600" fill="#fbfaf5">4.6</text>
+  <text x="881" y="294" class="mono" font-size="10" font-weight="600" fill="#fbfaf5">/5</text>
+  <text x="924" y="292" class="mono" font-size="11" font-weight="500" fill="#47565d">9 reviews</text>
+
+  <g class="emoji" font-size="20">
+    <text x="816" y="358">💩</text>
+    <text x="840" y="358">💩</text>
+    <text x="864" y="358">💩</text>
+    <text x="888" y="358">💩</text>
+    <text x="912" y="358" opacity="0.4">💩</text>
+    <text x="912" y="358" clip-path="url(#poop-clip)">💩</text>
+  </g>
+
+  <g class="mono" font-size="10" font-weight="500" fill="#47565d">
+    <rect x="816" y="382" width="46" height="22" fill="none" stroke="#c1cac9" stroke-width="1"/>
+    <text x="824" y="397">Bidet</text>
+    <rect x="870" y="382" width="72" height="22" fill="none" stroke="#c1cac9" stroke-width="1"/>
+    <text x="878" y="397">Soap pump</text>
+    <rect x="950" y="382" width="104" height="22" fill="none" stroke="#c1cac9" stroke-width="1"/>
+    <text x="958" y="397">Vending machine</text>
+  </g>
+
+  <text x="798" y="468" class="body" font-size="16" fill="#a5b6bb">Every restroom at Mapúa, rated by</text>
+  <text x="798" y="490" class="body" font-size="16" fill="#a5b6bb">the people who use it.</text>
+  <path d="M798 518h300" stroke="#1a343f" stroke-width="1"/>
+  <text x="798" y="548" class="mono" font-size="10" font-weight="500" letter-spacing="1" fill="#a5b6bb">MAPÚA INTRAMUROS · RR–01</text>
+</svg>
