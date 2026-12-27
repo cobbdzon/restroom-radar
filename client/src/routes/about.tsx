@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import styles from "../assets/styles/page.module.css";
+import { TitleBlock } from "../components/TitleBlock";
 import { buildingCounts } from "../features/restrooms/directory/directoryLogic";
 import { directoryLinkSearch } from "../features/restrooms/directory/searchParams";
 import { MOCK_RESTROOMS } from "../features/restrooms/mock";
@@ -45,14 +46,17 @@ const RATING_DIMENSIONS = [
 function RouteComponent() {
 	return (
 		<main className={styles.page}>
-			<header className={styles.header}>
-				<h1 className={styles.title}>Built for the walk between classes.</h1>
-				<p className={styles.lede}>
-					Restroom Radar is a student-run directory of the restrooms at Mapúa
-					University's Intramuros campus. It answers one question fast: which
-					restroom is worth the walk right now?
-				</p>
-			</header>
+			<TitleBlock
+				sheet="03"
+				title="Built for the walk between classes."
+				lede="Restroom Radar is a student-run directory of the restrooms at Mapúa University's Intramuros campus. It answers one question fast: which restroom is worth the walk right now?"
+				meta={[
+					{ label: "Restrooms listed", value: RESTROOM_TOTAL },
+					{ label: "Buildings covered", value: BUILDING_TOTAL },
+					{ label: "Student reviews", value: REVIEW_TOTAL },
+					{ label: "Rating scale", value: "1–5" },
+				]}
+			/>
 
 			<div className={styles.layout}>
 				<div className={styles.prose}>

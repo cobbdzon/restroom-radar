@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import styles from "../assets/styles/page.module.css";
+import { TitleBlock } from "../components/TitleBlock";
 import { directoryLinkSearch } from "../features/restrooms/directory/searchParams";
 
 export const Route = createFileRoute("/contact")({
@@ -15,14 +16,15 @@ const ISSUES_URL = "https://github.com/cobbdzon/restroom-radar/issues";
 function RouteComponent() {
 	return (
 		<main className={styles.page}>
-			<header className={styles.header}>
-				<h1 className={styles.title}>Tell us what's missing.</h1>
-				<p className={styles.lede}>
-					Found a restroom we don't list, a fixture that's out of order, or a
-					detail that's changed? The project lives on GitHub, and issues are the
-					fastest way to reach it.
-				</p>
-			</header>
+			<TitleBlock
+				sheet="04"
+				title="Tell us what's missing."
+				lede="Found a restroom we don't list, a fixture that's out of order, or a detail that's changed? The project lives on GitHub, and issues are the fastest way to reach it."
+				meta={[
+					{ label: "Report channel", value: "GitHub issues" },
+					{ label: "Scope", value: "Mapúa Intramuros" },
+				]}
+			/>
 
 			<div className={styles.layout}>
 				<div className={styles.prose}>

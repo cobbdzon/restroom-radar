@@ -2,31 +2,6 @@
 	min-height: calc(100vh - 4.5rem);
 }
 
-/* Shared page heading */
-
-.header {
-	max-width: 76rem;
-	margin-inline: auto;
-	padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem)
-		clamp(2rem, 4vw, 3rem);
-	border-bottom: 2px solid var(--line-strong);
-}
-
-.title {
-	max-width: 20ch;
-	font-size: clamp(3.25rem, 7.5vw, 6.5rem);
-	font-weight: 700;
-	line-height: 0.86;
-}
-
-.lede {
-	max-width: 40rem;
-	margin-top: 1.4rem;
-	color: var(--muted);
-	font-size: 1.0625rem;
-	line-height: 1.65;
-}
-
 /* Two-column body: prose and a reference panel. */
 
 .layout {
@@ -53,6 +28,8 @@
 }
 
 .section h2 {
+	padding-top: 0.65rem;
+	border-top: var(--line-mid) solid var(--line-strong);
 	font-size: clamp(1.9rem, 3vw, 2.5rem);
 	line-height: 1;
 }
@@ -74,18 +51,23 @@
 	position: sticky;
 	top: calc(4.5rem + 1.5rem);
 	padding: 1.25rem;
-	border: 1px solid var(--line-strong);
-	border-top: 4px solid var(--cardinal);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line-strong);
+	border-top: var(--line-heavy) solid var(--line-strong);
 	background-color: var(--plate);
+	box-shadow: 4px 4px 0 var(--line);
 }
 
 .facts h2 {
-	padding-bottom: 0.7rem;
-	border-bottom: 1px solid var(--line);
-	font-size: 1.65rem;
-	font-weight: 700;
-	line-height: 1;
+	margin: -1.25rem -1.25rem 0.25rem;
+	padding: 0.65rem 0.9rem;
+	border-bottom: var(--line-hair) solid var(--line-strong);
+	background-color: var(--plate-2);
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.07em;
+	line-height: 1.2;
+	text-transform: uppercase;
 }
 
 .facts dl {
@@ -100,7 +82,7 @@
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 0.6rem 0;
-	border-bottom: 1px solid var(--line);
+	border-bottom: var(--line-hair) solid var(--line);
 }
 
 .facts dt {
@@ -109,10 +91,11 @@
 }
 
 .facts dd {
-	font-family: var(--font-display);
-	font-size: 1.5rem;
-	font-weight: 700;
+	font-family: var(--font-mono);
+	font-size: 1rem;
+	font-weight: 600;
 	line-height: 1;
+	font-variant-numeric: tabular-nums;
 }
 
 .facts p {
@@ -128,13 +111,13 @@
 	gap: 0.4rem;
 	margin-top: 1rem;
 	padding-bottom: 2px;
-	border-bottom: 2px solid var(--cardinal);
+	border-bottom: var(--line-mid) solid var(--accent);
 	font-size: 0.875rem;
 	font-weight: 700;
 	text-decoration: none;
 
 	&:hover {
-		color: var(--cardinal);
+		color: var(--accent);
 	}
 
 	&:focus-visible {
@@ -153,7 +136,7 @@
 .dimensionList {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid var(--line-strong);
+	border-top: var(--line-hair) solid var(--line-strong);
 }
 
 .dimension {
@@ -162,7 +145,7 @@
 	align-items: baseline;
 	gap: 0.75rem;
 	padding: 0.75rem 0;
-	border-bottom: 1px solid var(--line);
+	border-bottom: var(--line-hair) solid var(--line);
 }
 
 .dimension dt {
@@ -185,7 +168,8 @@
 
 .note {
 	padding: 1rem 1.15rem;
-	border-left: 4px solid var(--gold);
+	border: var(--line-hair) solid var(--line);
+	border-left: var(--line-heavy) solid var(--accent);
 	background-color: var(--plate);
 	color: var(--muted);
 	font-size: 0.875rem;
@@ -210,19 +194,18 @@
 	align-items: center;
 	gap: 0.55rem;
 	padding: 0.8rem 1rem;
-	border: 1px solid var(--ink);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--ink);
 	background-color: var(--ink);
 	color: var(--plate);
 	font-size: 0.9rem;
 	font-weight: 700;
 	text-decoration: none;
-	box-shadow: 4px 4px 0 var(--gold);
+	box-shadow: 4px 4px 0 var(--accent);
 
 	&:hover {
-		background-color: var(--brand-fill);
-		border-color: var(--brand-fill);
-		color: var(--on-brand);
+		background-color: var(--accent);
+		border-color: var(--accent);
+		color: var(--on-accent);
 	}
 
 	&:focus-visible {
@@ -238,14 +221,14 @@
 
 .secondaryAction {
 	padding-bottom: 2px;
-	border-bottom: 2px solid var(--line-strong);
+	border-bottom: var(--line-mid) solid var(--line-strong);
 	font-size: 0.9rem;
 	font-weight: 600;
 	text-decoration: none;
 
 	&:hover {
-		border-bottom-color: var(--cardinal);
-		color: var(--cardinal);
+		border-bottom-color: var(--accent);
+		color: var(--accent);
 	}
 
 	&:focus-visible {
@@ -277,7 +260,7 @@
 	height: 1rem;
 	flex-shrink: 0;
 	margin-top: 0.2rem;
-	color: var(--cardinal);
+	color: var(--accent);
 }
 
 @media (max-width: 62rem) {
