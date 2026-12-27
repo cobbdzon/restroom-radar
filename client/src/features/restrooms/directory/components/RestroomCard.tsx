@@ -7,6 +7,8 @@ import { GENDER_LABELS, type Restroom, TAG_LABELS } from "../../types";
 import { overallRating } from "../directoryLogic";
 import { DimensionRatings } from "./DimensionRatings";
 
+const POOP_METER = [1, 2, 3, 4, 5] as const;
+
 function scoreToneClass(rating: number): string {
 	if (rating >= DESIGN_SPEC.scoreTiers.high) {
 		return styles.scoreHigh;
@@ -19,6 +21,7 @@ function scoreToneClass(rating: number): string {
 
 export function RestroomCard({ restroom }: { restroom: Restroom }) {
 	const rating = restroom.ratings === null ? null : overallRating(restroom);
+	const poopCount = rating === null ? 0 : Math.round(rating);
 	const building = BUILDING_META[restroom.building];
 
 	return (
@@ -67,6 +70,21 @@ export function RestroomCard({ restroom }: { restroom: Restroom }) {
 						<span className={styles.scoreNew}>New</span>
 					)}
 				</div>
+
+				{rating !== null && (
+					<div className={styles.poopMeter} aria-hidden="true">
+						{POOP_METER.map((mark) => (
+							<span
+								key={mark}
+								className={
+									mark <= poopCount ? styles.poopFull : styles.poopDim
+								}
+							>
+								💩
+							</span>
+						))}
+					</div>
+				)}
 
 				{restroom.ratings !== null ? (
 					<DimensionRatings ratings={restroom.ratings} />

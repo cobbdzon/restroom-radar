@@ -139,6 +139,22 @@
 	line-height: 1;
 }
 
+.poopMeter {
+	display: flex;
+	align-items: center;
+	gap: 0.12rem;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.poopFull {
+	opacity: 1;
+}
+
+.poopDim {
+	opacity: 0.22;
+}
+
 .scoreNew {
 	flex-shrink: 0;
 	padding: 0.35rem 0.5rem;
