@@ -2,61 +2,6 @@
 	min-height: calc(100vh - 4.5rem);
 }
 
-/* Page heading */
-
-.pageHeaderInner {
-	max-width: 76rem;
-	margin-inline: auto;
-	padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem)
-		clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.place {
-	display: flex;
-	align-items: center;
-	gap: 0.4rem;
-	color: var(--muted);
-	font-size: 0.8125rem;
-	font-weight: 600;
-}
-
-.place svg {
-	width: 0.9rem;
-	height: 0.9rem;
-	color: var(--cardinal);
-}
-
-.headerRow {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.5rem 1.5rem;
-	margin-top: 0.8rem;
-	padding-bottom: 0.85rem;
-	border-bottom: 2px solid var(--line-strong);
-}
-
-.title {
-	font-size: clamp(3.25rem, 7vw, 5.5rem);
-	font-weight: 700;
-	line-height: 0.85;
-}
-
-.headerStatus {
-	color: var(--muted);
-	font-size: 0.875rem;
-	font-weight: 600;
-}
-
-.subtitle {
-	max-width: 42rem;
-	margin-top: 0.85rem;
-	color: var(--muted);
-	font-size: 0.9375rem;
-	line-height: 1.55;
-}
-
 /* Main layout */
 
 .main {
@@ -85,36 +30,46 @@
 	justify-content: space-between;
 	gap: 0.75rem;
 	min-height: 2.25rem;
+	padding-bottom: 0.6rem;
+	border-bottom: var(--line-hair) solid var(--line-strong);
 }
 
 .resultCount {
 	color: var(--muted);
-	font-size: 0.8125rem;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 }
 
 .resultCount strong {
 	color: var(--ink);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .sortControl {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	color: var(--ink);
-	font-size: 0.75rem;
-	font-weight: 700;
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
 
 .sortControl select {
 	height: 2.25rem;
 	padding: 0.3rem 1.75rem 0.3rem 0.55rem;
-	border: 1px solid var(--line-strong);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line-strong);
+	border-radius: 0;
 	background-color: var(--plate);
 	color: var(--ink);
+	font-family: var(--font-body);
 	font-size: 0.8125rem;
 	font-weight: 600;
+	text-transform: none;
 	cursor: pointer;
 
 	&:focus-visible {
@@ -148,9 +103,8 @@
 	align-items: flex-start;
 	gap: 0.65rem;
 	padding: clamp(2rem, 5vw, 3.5rem);
-	border: 1px solid var(--line-strong);
-	border-left: 6px solid var(--cardinal);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line-strong);
+	border-left: var(--line-heavy) solid var(--accent);
 	background-color: var(--plate);
 }
 
@@ -159,9 +113,8 @@
 	place-items: center;
 	width: 2.5rem;
 	height: 2.5rem;
-	border-radius: var(--radius);
 	background-color: var(--plate-2);
-	color: var(--cardinal);
+	color: var(--accent);
 }
 
 .emptyIcon svg {
@@ -183,8 +136,7 @@
 .emptyReset {
 	margin-top: 0.5rem;
 	padding: 0.55rem 0.8rem;
-	border: 1px solid var(--line-strong);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line-strong);
 	color: var(--ink);
 	font-size: 0.8125rem;
 	font-weight: 700;
@@ -210,13 +162,16 @@
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.8rem 1rem;
-	border: 1px solid var(--ink);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--ink);
+	border-radius: 0;
 	background-color: var(--ink);
 	color: var(--plate);
-	font-size: 0.875rem;
-	font-weight: 700;
-	box-shadow: 4px 4px 0 var(--cardinal);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	box-shadow: 4px 4px 0 var(--accent);
 
 	&:focus-visible {
 		outline: 2px solid var(--focus);
@@ -253,8 +208,8 @@
 	flex-direction: column;
 	width: min(23rem, 90vw);
 	height: 100dvh;
-	border-right: 1px solid var(--line-strong);
-	border-top: 4px solid var(--cardinal);
+	border-right: var(--line-hair) solid var(--line-strong);
+	border-top: var(--line-heavy) solid var(--line-strong);
 	background-color: var(--plate);
 	animation: drawerIn 180ms ease;
 }
@@ -264,7 +219,7 @@
 	align-items: center;
 	justify-content: space-between;
 	padding: 0.9rem 1.15rem;
-	border-bottom: 1px solid var(--line-strong);
+	border-bottom: var(--line-hair) solid var(--line-strong);
 	font-family: var(--font-display);
 	font-size: 1.5rem;
 	font-weight: 700;
@@ -276,8 +231,7 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	border: 1px solid var(--line);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line);
 	color: var(--ink);
 
 	&:hover {
@@ -320,7 +274,7 @@
 	flex-shrink: 0;
 	gap: 0.65rem;
 	padding: 0.9rem 1.15rem;
-	border-top: 1px solid var(--line-strong);
+	border-top: var(--line-hair) solid var(--line-strong);
 	background-color: var(--plate);
 }
 
@@ -331,7 +285,6 @@
 	flex: 1;
 	gap: 0.5rem;
 	padding: 0.65rem 1rem;
-	border-radius: var(--radius);
 	font-size: 0.875rem;
 	font-weight: 700;
 
@@ -342,13 +295,13 @@
 }
 
 .drawerFooterPrimary {
-	border: 1px solid var(--ink);
+	border: var(--line-hair) solid var(--ink);
 	background-color: var(--ink);
 	color: var(--plate);
 }
 
 .drawerFooterSecondary {
-	border: 1px solid var(--line-strong);
+	border: var(--line-hair) solid var(--line-strong);
 	color: var(--ink);
 
 	&:hover {

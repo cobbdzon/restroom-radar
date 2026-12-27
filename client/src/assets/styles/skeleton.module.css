@@ -6,7 +6,7 @@
 .skeletonLine,
 .skeletonCardTop,
 .skeletonCardBottom {
-	border-radius: 1px;
+	border-radius: 0;
 	background-color: var(--plate-2);
 	background-image: linear-gradient(
 		90deg,
@@ -25,9 +25,8 @@
 	gap: 1rem;
 	width: 18rem;
 	padding: 1.15rem;
-	border: 1px solid var(--line-strong);
-	border-top: 4px solid var(--ink);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line-strong);
+	border-top: var(--line-heavy) solid var(--line-strong);
 }
 
 .skeletonHeader {
@@ -70,8 +69,7 @@
 	flex-direction: column;
 	gap: 0.9rem;
 	padding: 0.85rem;
-	border: 1px solid var(--line);
-	border-radius: var(--radius);
+	border: var(--line-hair) solid var(--line);
 	background-color: var(--plate);
 }
 
