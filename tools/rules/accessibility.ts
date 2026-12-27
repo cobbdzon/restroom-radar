@@ -446,7 +446,7 @@ export const accessibilityRules: RuleCheck[] = [
 								"client/src/features/restrooms/directory/components/RestroomCard.tsx",
 							),
 							// biome-ignore lint/suspicious/noTemplateCurlyInString: literal JSX source
-							'role="img"\n\t\t\t\t\t\t\taria-label={`Rated ${rating.toFixed(1)} out of 5`}',
+							'role="img"\n\t\t\t\t\t\taria-label={`Rated ${rating.toFixed(1)} out of 5`}',
 							"",
 						),
 				}),

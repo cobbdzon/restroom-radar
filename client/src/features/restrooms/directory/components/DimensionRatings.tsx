@@ -5,6 +5,13 @@ import {
 	RATING_DIMENSIONS,
 	type RestroomRatings,
 } from "../../types";
+import { scoreTier } from "../directoryLogic";
+
+const SCORE_TONE_CLASS = {
+	high: styles.scoreHigh,
+	mid: styles.scoreMid,
+	low: styles.scoreLow,
+} as const;
 
 export function DimensionRatings({ ratings }: { ratings: RestroomRatings }) {
 	return (
@@ -14,7 +21,9 @@ export function DimensionRatings({ ratings }: { ratings: RestroomRatings }) {
 					<dt className={styles.dimensionLabel}>
 						{DIMENSION_LABELS[dimension]}
 					</dt>
-					<dd className={styles.dimensionValue}>
+					<dd
+						className={`${styles.dimensionValue} ${SCORE_TONE_CLASS[scoreTier(ratings[dimension])]}`}
+					>
 						<span className={styles.meterTrack} aria-hidden="true">
 							<span
 								className={styles.meterFill}

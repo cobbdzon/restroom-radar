@@ -18,7 +18,7 @@ export const DESIGN_SPEC = {
 		"--plate": "light-dark(#fbfaf5, #142026)",
 		"--plate-2": "light-dark(#e5e7e2, #1c2c33)",
 		"--ink": "light-dark(#15242c, #e7ecea)",
-		"--muted": "light-dark(#56666d, #a2b0b4)",
+		"--muted": "light-dark(#47565d, #b8c5c9)",
 		"--line": "light-dark(#c1cac9, #2c3d45)",
 		"--line-strong": "light-dark(#15242c, #dbe5e2)",
 		"--accent": "light-dark(#a6192e, #ff8f9b)",

@@ -1,9 +1,20 @@
+import { DESIGN_SPEC } from "../../../design/spec";
 import { BUILDINGS, type Building, type Restroom } from "../types";
 import type { DirectorySearch, SortKey } from "./searchParams";
 
 const BUILDING_ORDER = Object.fromEntries(
 	BUILDINGS.map((building, index) => [building, index]),
 ) as Record<Building, number>;
+
+export function scoreTier(rating: number): "high" | "mid" | "low" {
+	if (rating >= DESIGN_SPEC.scoreTiers.high) {
+		return "high";
+	}
+	if (rating >= DESIGN_SPEC.scoreTiers.mid) {
+		return "mid";
+	}
+	return "low";
+}
 
 export function overallRating(restroom: Restroom): number {
 	if (restroom.ratings === null) {
