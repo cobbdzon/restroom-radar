@@ -4,7 +4,7 @@ import {
 	useNavigate,
 	useSearch,
 } from "@tanstack/react-router";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import styles from "../assets/styles/directory.module.css";
 import skeletonStyles from "../assets/styles/skeleton.module.css";
 import { DirectoryHeader } from "../features/restrooms/directory/components/DirectoryHeader";
@@ -95,11 +95,21 @@ function RouteComponent() {
 		[navigate],
 	);
 
-	const statusMessage = isPending
-		? "Loading restrooms"
-		: isFiltering
-			? "Updating results"
-			: "";
+	const [statusMessage, setStatusMessage] = useState("");
+
+	useEffect(() => {
+		const message = isPending
+			? "Loading restrooms"
+			: isFiltering
+				? "Updating results"
+				: "";
+		if (!message) {
+			setStatusMessage("");
+			return;
+		}
+		const timer = setTimeout(() => setStatusMessage(message), 100);
+		return () => clearTimeout(timer);
+	}, [isPending, isFiltering]);
 
 	return (
 		<main className={styles.page}>
