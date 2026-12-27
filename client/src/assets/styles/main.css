@@ -58,6 +58,38 @@ h6 {
 	overflow-wrap: break-word;
 }
 
+.skip-link {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link:focus-visible {
+	position: fixed;
+	top: var(--space-sm);
+	left: var(--space-sm);
+	z-index: 100;
+	width: auto;
+	height: auto;
+	padding: var(--space-sm) var(--space-md);
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	white-space: normal;
+	border: var(--line-hair) solid var(--line-strong);
+	background-color: var(--plate);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	text-decoration: none;
+}
+
 ::selection {
 	background-color: var(--accent);
 	color: var(--on-accent);

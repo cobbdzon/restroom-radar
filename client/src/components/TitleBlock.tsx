@@ -28,7 +28,9 @@ export function TitleBlock({ sheet, title, lede, meta = [] }: TitleBlockProps) {
 				</div>
 				<div className={styles.body}>
 					<div className={styles.titleCell}>
-						<h1 className={styles.title}>{title}</h1>
+						<h1 id="page-title" tabIndex={-1} className={styles.title}>
+							{title}
+						</h1>
 						<p className={styles.lede}>{lede}</p>
 					</div>
 					{meta.length > 0 && (

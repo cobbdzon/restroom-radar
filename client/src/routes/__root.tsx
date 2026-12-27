@@ -15,6 +15,9 @@ export const Route = createRootRoute({
 	component: () => (
 		<>
 			<HeadContent />
+			<a href="#page-title" className="skip-link">
+				Skip to main content
+			</a>
 			<TopBar />
 			<Outlet />
 			<SiteFooter />

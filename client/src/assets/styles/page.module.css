@@ -109,6 +109,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
+	min-height: 1.5rem;
 	margin-top: 1rem;
 	padding-bottom: 2px;
 	border-bottom: var(--line-mid) solid var(--accent);

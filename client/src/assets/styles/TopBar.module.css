@@ -87,6 +87,7 @@
 	display: inline-flex;
 	align-items: baseline;
 	gap: 0.35rem;
+	min-height: 1.5rem;
 	padding-block: 0.45rem;
 	border-bottom: var(--line-mid) solid transparent;
 	color: var(--muted);

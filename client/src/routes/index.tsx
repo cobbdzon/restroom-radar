@@ -80,7 +80,7 @@ function Index() {
 								Mapúa Intramuros, {MOCK_RESTROOMS.length} restrooms,{" "}
 								{REVIEW_TOTAL} student reviews
 							</p>
-							<h1 className={styles.headline}>
+							<h1 id="page-title" tabIndex={-1} className={styles.headline}>
 								Find the best
 								<br />
 								restroom

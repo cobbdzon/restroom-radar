@@ -182,6 +182,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
+	min-height: 1.5rem;
 	padding: 0.3rem 0.5rem;
 	border: var(--line-hair) solid var(--line);
 	border-radius: 0;
@@ -485,5 +486,39 @@
 	.clearButton:active,
 	.resetButton:active:not(:disabled) {
 		scale: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.slider::-webkit-slider-runnable-track {
+		border: var(--line-hair) solid ButtonText;
+	}
+
+	.slider::-moz-range-track {
+		border: var(--line-hair) solid ButtonText;
+	}
+
+	.slider::-webkit-slider-thumb,
+	.slider::-moz-range-thumb {
+		border-color: ButtonText;
+		background-color: ButtonFace;
+	}
+
+	.toggleTrack {
+		border-color: ButtonText;
+		background-color: Canvas;
+	}
+
+	.toggleInput:checked + .toggleTrack {
+		border-color: Highlight;
+		background-color: Highlight;
+	}
+
+	.toggleThumb {
+		background-color: ButtonText;
+	}
+
+	.toggleInput:checked + .toggleTrack .toggleThumb {
+		background-color: HighlightText;
 	}
 }
