@@ -924,7 +924,7 @@ export const designRules: RuleCheck[] = [
 									duration > DESIGN_SPEC.transitionSeconds.max)
 							) {
 								violations.push(
-									`${file} ${rule.selector}: transition duration out of range (${value})`,
+									`${file} ${rule.selector}: transition duration out of range (${normalized})`,
 								);
 							}
 							if (property === "transition") {
@@ -964,18 +964,27 @@ export const designRules: RuleCheck[] = [
 								);
 							}
 						}
-						if (
-							/\bscale\s*\(/.test(normalized) ||
-							/\bscale\s*:/.test(normalized)
-						) {
-							violations.push(
-								`${file} ${rule.selector}: scale effects are forbidden`,
+						const scaleValues =
+							property === "scale"
+								? (normalized.match(/-?\d*\.?\d+/g) ?? []).map(Number)
+								: [
+										...normalized.matchAll(/\bscale\s*\(([^)]*)\)/g),
+									].flatMap((match) =>
+										(match[1]?.match(/-?\d*\.?\d+/g) ?? []).map(Number),
+									);
+						if (property === "scale" || scaleValues.length > 0) {
+							const isPress = rule.selector.includes(":active");
+							const { min, max } = DESIGN_SPEC.pressScale;
+							const valid = scaleValues.every(
+								(value) => value >= min && value <= max,
 							);
+							if (!isPress || !valid) {
+								violations.push(
+									`${file} ${rule.selector}: scale is only allowed as :active press feedback (${normalized})`,
+								);
+							}
 						}
 					}
-				}
-				if (/\bscale\s*\(/.test(css)) {
-					violations.push(`${file}: scale() effect is forbidden`);
 				}
 				if (css.includes("@keyframes") || /\banimation\s*:/.test(css)) {
 					const hasReduced =

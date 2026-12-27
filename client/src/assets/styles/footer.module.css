@@ -50,6 +50,11 @@
 	font-weight: 700;
 	letter-spacing: 0.015em;
 	text-decoration: none;
+	transition: scale 0.15s ease;
+
+	&:active {
+		scale: 0.98;
+	}
 
 	&:focus-visible {
 		outline: 2px solid var(--accent);
@@ -102,6 +107,9 @@
 	color: var(--on-panel);
 	text-decoration: none;
 	border-bottom: var(--line-hair) solid transparent;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease;
 
 	&:hover {
 		border-bottom-color: var(--accent);
@@ -116,6 +124,11 @@
 .linkCol a svg {
 	width: 0.9rem;
 	height: 0.9rem;
+	transition: translate 0.15s ease;
+}
+
+.linkCol a:hover svg {
+	translate: 2px -2px;
 }
 
 .linkCol p {
@@ -159,5 +172,15 @@
 
 	.brandCol {
 		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brand:active {
+		scale: none;
+	}
+
+	.linkCol a:hover svg {
+		translate: none;
 	}
 }

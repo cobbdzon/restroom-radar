@@ -115,9 +115,17 @@
 	font-size: 0.875rem;
 	font-weight: 700;
 	text-decoration: none;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		color: var(--accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -201,11 +209,20 @@
 	font-weight: 700;
 	text-decoration: none;
 	box-shadow: 4px 4px 0 var(--accent);
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		background-color: var(--accent);
 		border-color: var(--accent);
 		color: var(--on-accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -220,15 +237,24 @@
 }
 
 .secondaryAction {
+	display: inline-block;
 	padding-bottom: 2px;
 	border-bottom: var(--line-mid) solid var(--line-strong);
 	font-size: 0.9rem;
 	font-weight: 600;
 	text-decoration: none;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		border-bottom-color: var(--accent);
 		color: var(--accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -278,5 +304,13 @@
 	.dimension {
 		grid-template-columns: 1fr;
 		gap: 0.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.factsLink:active,
+	.primaryAction:active,
+	.secondaryAction:active {
+		scale: none;
 	}
 }

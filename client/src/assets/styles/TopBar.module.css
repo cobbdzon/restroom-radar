@@ -20,6 +20,11 @@
 	width: fit-content;
 	color: var(--ink);
 	text-decoration: none;
+	transition: scale 0.15s ease;
+
+	&:active {
+		scale: 0.98;
+	}
 
 	&:focus-visible {
 		outline: 2px solid var(--focus);
@@ -91,9 +96,17 @@
 	letter-spacing: 0.06em;
 	text-decoration: none;
 	text-transform: uppercase;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		color: var(--ink);
+	}
+
+	&:active {
+		scale: 0.96;
 	}
 
 	&.active {
@@ -124,9 +137,17 @@
 	border: var(--line-hair) solid var(--line-strong);
 	color: var(--ink);
 	background: transparent;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		background-color: var(--plate-2);
+	}
+
+	&:active {
+		scale: 0.94;
 	}
 
 	&:focus-visible {
@@ -164,6 +185,7 @@
 	padding: 0;
 	background-color: oklch(0 0 0 / 0.45);
 	cursor: default;
+	animation: fadeIn 180ms ease-out;
 }
 
 /* Dropdown panel pinned under the bar. */
@@ -178,6 +200,7 @@
 	flex-direction: column;
 	border-bottom: var(--line-mid) solid var(--line-strong);
 	background-color: var(--plate);
+	animation: navIn 180ms ease-out;
 
 	.navLink {
 		width: 100%;
@@ -205,5 +228,36 @@
 
 	.hamburger {
 		display: grid;
+	}
+}
+
+@keyframes navIn {
+	from {
+		opacity: 0;
+		translate: 0 -0.35rem;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.backdrop,
+	.mobileNav {
+		animation: none;
+	}
+
+	.logoLink:active,
+	.navLink:active,
+	.hamburger:active,
+	.themeToggle:active {
+		scale: none;
+	}
+
+	.mobileNav {
+		translate: none;
 	}
 }

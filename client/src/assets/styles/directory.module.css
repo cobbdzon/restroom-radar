@@ -71,8 +71,10 @@
 	font-weight: 600;
 	text-transform: none;
 	cursor: pointer;
+	transition: border-color 0.15s ease;
 
 	&:focus-visible {
+		border-color: var(--accent);
 		outline: 2px solid var(--focus);
 		outline-offset: 2px;
 	}
@@ -140,9 +142,17 @@
 	color: var(--ink);
 	font-size: 0.8125rem;
 	font-weight: 700;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		background-color: var(--plate-2);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -172,6 +182,18 @@
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	box-shadow: 4px 4px 0 var(--accent);
+	transition:
+		background-color 0.15s ease,
+		translate 0.15s ease,
+		scale 0.15s ease;
+
+	&:hover {
+		translate: 0 -2px;
+	}
+
+	&:active {
+		scale: 0.96;
+	}
 
 	&:focus-visible {
 		outline: 2px solid var(--focus);
@@ -211,7 +233,7 @@
 	border-right: var(--line-hair) solid var(--line-strong);
 	border-top: var(--line-heavy) solid var(--line-strong);
 	background-color: var(--plate);
-	animation: drawerIn 180ms ease;
+	animation: drawerIn 180ms ease-out;
 }
 
 .drawerHeader {
@@ -233,9 +255,16 @@
 	height: 2rem;
 	border: var(--line-hair) solid var(--line);
 	color: var(--ink);
+	transition:
+		background-color 0.12s ease,
+		scale 0.12s ease;
 
 	&:hover {
 		background-color: var(--plate-2);
+	}
+
+	&:active {
+		scale: 0.92;
 	}
 
 	&:focus-visible {
@@ -287,6 +316,13 @@
 	padding: 0.65rem 1rem;
 	font-size: 0.875rem;
 	font-weight: 700;
+	transition:
+		background-color 0.15s ease,
+		scale 0.15s ease;
+
+	&:active {
+		scale: 0.98;
+	}
 
 	&:focus-visible {
 		outline: 2px solid var(--focus);
@@ -311,11 +347,11 @@
 
 @keyframes drawerIn {
 	from {
-		transform: translateX(-100%);
+		translate: -100% 0;
 	}
 
 	to {
-		transform: translateX(0);
+		translate: 0 0;
 	}
 }
 
@@ -326,6 +362,19 @@
 
 	.fab {
 		display: inline-flex;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.emptyReset:active,
+	.fab:active,
+	.drawerClose:active,
+	.drawerFooterButton:active {
+		scale: none;
+	}
+
+	.fab:hover {
+		translate: none;
 	}
 }
 

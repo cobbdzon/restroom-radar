@@ -107,12 +107,20 @@
 	font-weight: 700;
 	text-decoration: none;
 	box-shadow: 4px 4px 0 var(--accent);
-	transition: background-color 0.15s ease;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		background-color: var(--accent);
 		border-color: var(--accent);
 		color: var(--on-accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -124,23 +132,32 @@
 .primaryAction svg {
 	width: 1.1rem;
 	height: 1.1rem;
-	transition: transform 0.15s ease;
+	transition: translate 0.15s ease;
 }
 
 .primaryAction:hover svg {
-	transform: translateX(3px);
+	translate: 3px 0;
 }
 
 .textAction {
+	display: inline-block;
 	padding-bottom: 2px;
 	border-bottom: var(--line-mid) solid var(--accent);
 	color: var(--ink);
 	font-size: 0.9375rem;
 	font-weight: 600;
 	text-decoration: none;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		color: var(--accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -201,9 +218,16 @@
 		color-mix(in srgb, var(--on-panel) 15%, transparent);
 	color: var(--on-panel);
 	text-decoration: none;
+	transition:
+		background-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		background-color: color-mix(in srgb, var(--on-panel) 7%, transparent);
+	}
+
+	&:active {
+		scale: 0.99;
 	}
 
 	&:focus-visible {
@@ -249,6 +273,11 @@
 	width: 1rem;
 	height: 1rem;
 	color: var(--accent);
+	transition: translate 0.15s ease;
+}
+
+.buildingRow:hover .buildingArrow {
+	translate: 4px 0;
 }
 
 .quickFooter {
@@ -409,9 +438,17 @@
 	font-size: 0.9375rem;
 	font-weight: 700;
 	text-decoration: none;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		color: var(--accent);
+	}
+
+	&:active {
+		scale: 0.97;
 	}
 
 	&:focus-visible {
@@ -423,6 +460,11 @@
 .sectionLink svg {
 	width: 1rem;
 	height: 1rem;
+	transition: translate 0.15s ease;
+}
+
+.sectionLink:hover svg {
+	translate: 3px 0;
 }
 
 /* Rating dimensions */
@@ -553,5 +595,20 @@
 
 	.dimension:last-child {
 		border-bottom: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.primaryAction:active,
+	.textAction:active,
+	.buildingRow:active,
+	.sectionLink:active {
+		scale: none;
+	}
+
+	.primaryAction:hover svg,
+	.buildingRow:hover .buildingArrow,
+	.sectionLink:hover svg {
+		translate: none;
 	}
 }

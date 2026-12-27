@@ -152,7 +152,8 @@ export const DESIGN_SPEC = {
 		bodyLineHeightMin: 1.55,
 		bodyLineHeightMax: 1.7,
 	},
-	transitionSeconds: { min: 0.12, max: 0.18 },
+	transitionSeconds: { min: 0.12, max: 0.25 },
+	pressScale: { min: 0.92, max: 0.99 },
 	allowedTransitionProperties: [
 		"color",
 		"background",
@@ -161,6 +162,8 @@ export const DESIGN_SPEC = {
 		"border-color",
 		"opacity",
 		"transform",
+		"translate",
+		"scale",
 	],
 	allowedAnimationSeconds: [0.18, 1.4],
 	allowedMotionEasing: "ease",

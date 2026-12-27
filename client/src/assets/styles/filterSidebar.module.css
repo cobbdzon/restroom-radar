@@ -106,12 +106,14 @@
 	background-color: var(--tile);
 	color: var(--ink);
 	font-size: 0.8125rem;
+	transition: border-color 0.15s ease;
 
 	&::placeholder {
 		color: var(--muted);
 	}
 
 	&:focus-visible {
+		border-color: var(--accent);
 		outline: 2px solid var(--focus);
 		outline-offset: 1px;
 	}
@@ -140,6 +142,7 @@
 	border: var(--line-hair) solid var(--line-strong);
 	background-color: var(--plate);
 	box-shadow: 3px 3px 0 var(--line);
+	animation: suggestIn 180ms ease-out;
 }
 
 .suggestionButton {
@@ -149,9 +152,16 @@
 	text-align: left;
 	color: var(--ink);
 	font-size: 0.8125rem;
+	transition:
+		background-color 0.12s ease,
+		scale 0.12s ease;
 
 	&:hover {
 		background-color: var(--plate-2);
+	}
+
+	&:active {
+		scale: 0.98;
 	}
 
 	&:focus-visible {
@@ -185,10 +195,15 @@
 	transition:
 		background-color 0.12s ease,
 		border-color 0.12s ease,
-		color 0.12s ease;
+		color 0.12s ease,
+		scale 0.12s ease;
 
 	&:hover {
 		border-color: var(--line-strong);
+	}
+
+	&:active {
+		scale: 0.96;
 	}
 
 	&:focus-visible {
@@ -305,9 +320,16 @@
 	color: var(--accent);
 	font-size: 0.75rem;
 	font-weight: 600;
+	transition:
+		color 0.15s ease,
+		scale 0.15s ease;
 
 	&:hover {
 		text-decoration: underline;
+	}
+
+	&:active {
+		scale: 0.96;
 	}
 
 	&:focus-visible {
@@ -350,7 +372,9 @@
 	height: 0.75rem;
 	border-radius: 0;
 	background-color: var(--ink);
-	transition: transform 0.12s ease;
+	transition:
+		background-color 0.12s ease,
+		translate 0.12s ease;
 }
 
 .toggleInput:checked + .toggleTrack {
@@ -360,7 +384,7 @@
 
 .toggleInput:checked + .toggleTrack .toggleThumb {
 	background-color: var(--on-accent);
-	transform: translateX(1rem);
+	translate: 1rem 0;
 }
 
 .toggleInput:focus-visible + .toggleTrack {
@@ -387,10 +411,16 @@
 	color: var(--ink);
 	font-size: 0.8125rem;
 	font-weight: 700;
-	transition: background-color 0.12s ease;
+	transition:
+		background-color 0.12s ease,
+		scale 0.12s ease;
 
 	&:hover:not(:disabled) {
 		background-color: var(--plate-2);
+	}
+
+	&:active:not(:disabled) {
+		scale: 0.98;
 	}
 
 	&:focus-visible {
@@ -407,5 +437,26 @@
 @media (max-width: 63.999rem) {
 	.sidebar {
 		display: none;
+	}
+}
+
+@keyframes suggestIn {
+	from {
+		opacity: 0;
+		translate: 0 -0.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.suggestions {
+		animation: none;
+	}
+
+
+	.suggestionButton:active,
+	.pill:active,
+	.clearButton:active,
+	.resetButton:active:not(:disabled) {
+		scale: none;
 	}
 }
