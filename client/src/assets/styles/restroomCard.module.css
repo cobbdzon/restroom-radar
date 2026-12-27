@@ -102,10 +102,22 @@
 	align-items: baseline;
 	gap: 0.1rem;
 	padding: 0.3rem 0.4rem;
-	border: var(--line-hair) solid var(--accent);
+	border: var(--line-hair) solid var(--score-color, var(--accent));
 	border-radius: 0;
-	background-color: var(--accent);
-	color: var(--on-accent);
+	background-color: var(--score-color, var(--accent));
+	color: var(--on-building);
+}
+
+.scoreHigh {
+	--score-color: var(--score-high);
+}
+
+.scoreMid {
+	--score-color: var(--score-mid);
+}
+
+.scoreLow {
+	--score-color: var(--score-low);
 }
 
 .scorePoop {

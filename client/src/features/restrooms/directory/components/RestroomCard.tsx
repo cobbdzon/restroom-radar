@@ -1,10 +1,21 @@
 import { Accessibility } from "lucide-react";
 import type { CSSProperties } from "react";
 import styles from "../../../../assets/styles/restroomCard.module.css";
+import { DESIGN_SPEC } from "../../../../design/spec";
 import { BUILDING_META } from "../../buildingMeta";
 import { GENDER_LABELS, type Restroom, TAG_LABELS } from "../../types";
 import { overallRating } from "../directoryLogic";
 import { DimensionRatings } from "./DimensionRatings";
+
+function scoreToneClass(rating: number): string {
+	if (rating >= DESIGN_SPEC.scoreTiers.high) {
+		return styles.scoreHigh;
+	}
+	if (rating >= DESIGN_SPEC.scoreTiers.mid) {
+		return styles.scoreMid;
+	}
+	return styles.scoreLow;
+}
 
 export function RestroomCard({ restroom }: { restroom: Restroom }) {
 	const rating = restroom.ratings === null ? null : overallRating(restroom);
@@ -40,7 +51,7 @@ export function RestroomCard({ restroom }: { restroom: Restroom }) {
 					</div>
 					{rating !== null ? (
 						<span
-							className={styles.scoreBox}
+							className={`${styles.scoreBox} ${scoreToneClass(rating)}`}
 							role="img"
 							aria-label={`Rated ${rating.toFixed(1)} out of 5`}
 						>

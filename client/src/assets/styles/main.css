@@ -137,6 +137,9 @@ h6 {
 	--building-north: #2b5b84;
 	--building-south: #8c5e00;
 	--building-west: #2f6b4f;
+	--score-high: var(--building-west);
+	--score-mid: var(--building-south);
+	--score-low: var(--building-main);
 	--scrim: light-dark(oklch(0 0 0 / 0.45), oklch(0 0 0 / 0.65));
 	--focus: light-dark(#a6192e, #ff9aa5);
 

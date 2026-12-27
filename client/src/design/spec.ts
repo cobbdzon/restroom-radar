@@ -36,6 +36,9 @@ export const DESIGN_SPEC = {
 		"--building-north": "#2b5b84",
 		"--building-south": "#8c5e00",
 		"--building-west": "#2f6b4f",
+		"--score-high": "var(--building-west)",
+		"--score-mid": "var(--building-south)",
+		"--score-low": "var(--building-main)",
 		"--scrim": "light-dark(oklch(0 0 0 / 0.45), oklch(0 0 0 / 0.65))",
 		"--focus": "light-dark(#a6192e, #ff9aa5)",
 		"--radius": "0px",
@@ -61,6 +64,7 @@ export const DESIGN_SPEC = {
 	breakpointsRem: [70, 63.999, 62, 60, 48, 40, 36, 34] as const,
 	pageTitles: ["Restroom Radar", "Directory", "About", "Contact"] as const,
 	ratingScale: { min: 1, max: 5, step: 0.5 } as const,
+	scoreTiers: { high: 4, mid: 3 } as const,
 	buildingMeta: {
 		Main: { label: "Main Building", short: "Main", color: "var(--building-main)" },
 		North: { label: "North Building", short: "North", color: "var(--building-north)" },
