@@ -206,34 +206,39 @@
 	height: 1rem;
 }
 
-.drawerLayer {
-	position: fixed;
-	inset: 0;
-	z-index: 70;
-}
-
-.drawerBackdrop {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	background-color: var(--scrim);
-	cursor: default;
-}
-
 .drawer {
 	position: fixed;
-	z-index: 71;
 	top: 0;
 	left: 0;
-	display: flex;
-	flex-direction: column;
 	width: min(23rem, 90vw);
+	max-width: none;
 	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
 	border-right: var(--line-hair) solid var(--line-strong);
 	border-top: var(--line-heavy) solid var(--line-strong);
 	background-color: var(--plate);
+	color: var(--ink);
+	overflow: hidden;
+}
+
+.drawer[open] {
+	display: flex;
+	flex-direction: column;
 	animation: drawerIn 180ms ease-out;
+}
+
+.drawer:modal {
+	overscroll-behavior: contain;
+}
+
+.drawer::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+	background-color: var(--scrim);
+	animation: fadeIn 180ms ease-out;
 }
 
 .drawerHeader {
@@ -246,6 +251,12 @@
 	font-size: 1.5rem;
 	font-weight: 700;
 	line-height: 1;
+}
+
+.drawerTitle {
+	margin: 0;
+	font: inherit;
+	letter-spacing: inherit;
 }
 
 .drawerClose {
@@ -355,6 +366,12 @@
 	}
 }
 
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
 @media (max-width: 63.999rem) {
 	.main {
 		padding-bottom: 6rem;
@@ -379,7 +396,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.drawer {
+	.drawer[open],
+	.drawer::backdrop {
 		animation: none;
 	}
 }

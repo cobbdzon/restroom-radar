@@ -1042,7 +1042,7 @@ export const designRules: RuleCheck[] = [
 				apply: (repo) => ({
 					"client/src/assets/styles/directory.module.css": replaceOnce(
 						repo.read("client/src/assets/styles/directory.module.css"),
-						"@media (prefers-reduced-motion: reduce) {\n\t.drawer {\n\t\tanimation: none;\n\t}\n}",
+						"@media (prefers-reduced-motion: reduce) {\n\t.drawer[open],\n\t.drawer::backdrop {\n\t\tanimation: none;\n\t}\n}",
 						"",
 					),
 				}),

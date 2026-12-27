@@ -219,41 +219,51 @@ export const accessibilityRules: RuleCheck[] = [
 		id: "a11y.dialog",
 		source: "frontend-design.md § Accessibility",
 		statement:
-			"The mobile filters dialog exposes role=dialog, aria-modal, and a label.",
+			"The mobile filters drawer uses a native modal <dialog> with a label and showModal().",
 		check(repo) {
 			const violations: string[] = [];
 			const file =
 				"client/src/features/restrooms/directory/components/MobileFilters.tsx";
-			const sourceFile = parseTsx(repo.read(file), file);
+			const source = repo.read(file);
+			const sourceFile = parseTsx(source, file);
 			let found = false;
 			for (const element of jsxElements(sourceFile)) {
 				const opening = openingElement(element);
-				if (jsxAttrString(getJsxAttr(opening, "role")) === "dialog") {
+				if (jsxElementName(opening) === "dialog") {
 					found = true;
-					if (jsxAttrString(getJsxAttr(opening, "aria-modal")) !== "true") {
-						violations.push('filters dialog missing aria-modal="true"');
-					}
-					if (!hasAccessibleName(element)) {
+					const labelledBy = jsxAttrString(
+						getJsxAttr(opening, "aria-labelledby"),
+					);
+					const label = jsxAttrString(getJsxAttr(opening, "aria-label"));
+					if (!labelledBy && !label) {
 						violations.push("filters dialog missing accessible label");
 					}
 				}
 			}
 			if (!found) {
-				violations.push('MobileFilters has no role="dialog" element');
+				violations.push("MobileFilters has no native <dialog> element");
+			}
+			if (!source.includes("showModal()")) {
+				violations.push("filters dialog must open with showModal()");
+			}
+			if (/role="dialog"|aria-modal=/.test(source)) {
+				violations.push(
+					"native dialog must not add role=dialog or aria-modal",
+				);
 			}
 			return violations;
 		},
 		mutations: [
 			{
-				name: "drop aria-modal from the filters dialog",
+				name: "drop the filters dialog label",
 				apply: (repo) => ({
 					"client/src/features/restrooms/directory/components/MobileFilters.tsx":
 						replaceOnce(
 							repo.read(
 								"client/src/features/restrooms/directory/components/MobileFilters.tsx",
 							),
-							'\t\t\t\t\t\trole="dialog"\n\t\t\t\t\t\taria-modal="true"',
-							'\t\t\t\t\t\trole="dialog"',
+							'\t\t\t\taria-labelledby="filters-drawer-title"\n',
+							"",
 						),
 				}),
 			},
@@ -262,37 +272,54 @@ export const accessibilityRules: RuleCheck[] = [
 	{
 		id: "a11y.escape-focus-return",
 		source: "frontend-design.md § Accessibility",
-		statement: "Escape closes menus/drawers and focus returns to the trigger.",
+		statement:
+			"Custom menus close on Escape and return focus; modal drawers use native <dialog> dismissal.",
 		check(repo) {
 			const violations: string[] = [];
-			for (const file of [
-				"client/src/components/TopBar.tsx",
-				"client/src/features/restrooms/directory/components/MobileFilters.tsx",
-			]) {
-				const source = repo.read(file);
-				if (!source.includes('event.key === "Escape"')) {
-					violations.push(`${file}: missing Escape close handler`);
-				}
-				if (!/\.focus\(\)/.test(source)) {
-					violations.push(`${file}: focus is not returned to the trigger`);
-				}
-				if (!source.includes("useRef<HTMLButtonElement>")) {
-					violations.push(`${file}: missing trigger ref`);
-				}
+			const topBar =
+				"client/src/components/TopBar.tsx";
+			const topBarSource = repo.read(topBar);
+			if (!topBarSource.includes('event.key === "Escape"')) {
+				violations.push(`${topBar}: missing Escape close handler`);
+			}
+			if (!/\.focus\(\)/.test(topBarSource)) {
+				violations.push(`${topBar}: focus is not returned to the trigger`);
+			}
+			if (!topBarSource.includes("useRef<HTMLButtonElement>")) {
+				violations.push(`${topBar}: missing trigger ref`);
+			}
+			const drawer =
+				"client/src/features/restrooms/directory/components/MobileFilters.tsx";
+			const drawerSource = repo.read(drawer);
+			if (!drawerSource.includes("showModal()")) {
+				violations.push(`${drawer}: must open the native <dialog> with showModal()`);
+			}
+			if (!drawerSource.includes("<dialog")) {
+				violations.push(`${drawer}: missing native <dialog>`);
 			}
 			return violations;
 		},
 		mutations: [
 			{
-				name: "stop returning focus to the mobile filter trigger",
+				name: "stop returning focus to the menu trigger",
+				apply: (repo) => ({
+					"client/src/components/TopBar.tsx": replaceOnce(
+						repo.read("client/src/components/TopBar.tsx"),
+						"menuButtonRef.current?.focus();",
+						"",
+					),
+				}),
+			},
+			{
+				name: "open the mobile filter drawer non-modally",
 				apply: (repo) => ({
 					"client/src/features/restrooms/directory/components/MobileFilters.tsx":
 						replaceOnce(
 							repo.read(
 								"client/src/features/restrooms/directory/components/MobileFilters.tsx",
 							),
-							"fabRef.current?.focus();",
-							"",
+							"dialogRef.current.showModal();",
+							"dialogRef.current.show();",
 						),
 				}),
 			},
