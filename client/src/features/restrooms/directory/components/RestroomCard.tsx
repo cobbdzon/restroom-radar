@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Accessibility } from "lucide-react";
 import type { CSSProperties } from "react";
 import styles from "../../../../assets/styles/restroomCard.module.css";
@@ -8,9 +9,9 @@ import {
 	TAG_LABELS,
 } from "../../types";
 import { overallRating, scoreTier } from "../directoryLogic";
+import { PoopMeter } from "../../components/PoopMeter";
 import { DimensionRatings } from "./DimensionRatings";
 
-const POOP_METER = [1, 2, 3, 4, 5] as const;
 const TAG_ORDER = [...RESTROOM_TAGS].sort((a, b) =>
 	TAG_LABELS[a].localeCompare(TAG_LABELS[b]),
 );
@@ -37,7 +38,15 @@ export function RestroomCard({ restroom }: { restroom: Restroom }) {
 			<div className={styles.cardBody}>
 				<div className={styles.cardHead}>
 					<div className={styles.identity}>
-						<h2 className={styles.cardTitle}>{restroom.name}</h2>
+						<h2 className={styles.cardTitle}>
+							<Link
+								to="/restroom/$restroomId"
+								params={{ restroomId: restroom.restroomId }}
+								className={styles.cardLink}
+							>
+								{restroom.name}
+							</Link>
+						</h2>
 						<p className={styles.cardMeta}>
 							<span>
 								{restroom.stallCount}{" "}
@@ -77,36 +86,7 @@ export function RestroomCard({ restroom }: { restroom: Restroom }) {
 					</div>
 				</div>
 
-				{rating !== null && (
-					<div
-						className={styles.poopMeter}
-						role="img"
-						aria-label={`Rated ${rating.toFixed(1)} out of 5`}
-					>
-						{POOP_METER.map((mark) => {
-							const fill = Math.max(0, Math.min(1, rating - (mark - 1)));
-							return (
-								<span
-									key={mark}
-									className={styles.poopSlot}
-									aria-hidden="true"
-								>
-									<span className={styles.poopDim}>💩</span>
-									{fill > 0 && (
-										<span
-											className={styles.poopFill}
-											style={
-												{ "--fill": `${(fill * 100).toFixed(1)}%` } as CSSProperties
-											}
-										>
-											💩
-										</span>
-									)}
-								</span>
-							);
-						})}
-					</div>
-				)}
+				{rating !== null && <PoopMeter rating={rating} />}
 
 				{restroom.ratings !== null ? (
 					<DimensionRatings ratings={restroom.ratings} />

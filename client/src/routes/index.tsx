@@ -179,7 +179,15 @@ function Index() {
 								{String(index + 1).padStart(2, "0")}
 							</span>
 							<span className={styles.rankCode}>{restroom.restroomId}</span>
-							<h3 className={styles.rankName}>{restroom.name}</h3>
+							<h3 className={styles.rankName}>
+								<Link
+									to="/restroom/$restroomId"
+									params={{ restroomId: restroom.restroomId }}
+									className={styles.rankLink}
+								>
+									{restroom.name}
+								</Link>
+							</h3>
 							<p className={styles.rankMeta}>
 								{BUILDING_META[restroom.building].label}, floor {restroom.floor}
 								, {GENDER_LABELS[restroom.gender].toLowerCase()}

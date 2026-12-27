@@ -389,15 +389,21 @@ export const accessibilityRules: RuleCheck[] = [
 			const violations: string[] = [];
 			const cardFile =
 				"client/src/features/restrooms/directory/components/RestroomCard.tsx";
+			const meterFile =
+				"client/src/features/restrooms/components/PoopMeter.tsx";
 			const card = repo.read(cardFile);
-			if (!card.includes('role="img"')) {
-				violations.push(`${cardFile}: rating lacks role="img"`);
+			const meter = repo.read(meterFile);
+			if (!meter.includes('role="img"')) {
+				violations.push(`${meterFile}: rating lacks role="img"`);
 			}
 			// biome-ignore lint/suspicious/noTemplateCurlyInString: checking literal JSX source
-			if (!card.includes("Rated ${rating.toFixed(1)} out of 5")) {
+			if (!meter.includes("Rated ${rating.toFixed(1)} out of 5")) {
 				violations.push(
-					`${cardFile}: rating aria-label missing one-decimal alternative`,
+					`${meterFile}: rating aria-label missing one-decimal alternative`,
 				);
+			}
+			if (!card.includes("<PoopMeter")) {
+				violations.push(`${cardFile}: card must render the shared PoopMeter`);
 			}
 			if (
 				!card.includes("No student ratings yet.") ||
@@ -440,13 +446,13 @@ export const accessibilityRules: RuleCheck[] = [
 			{
 				name: "remove the rating text alternative",
 				apply: (repo) => ({
-					"client/src/features/restrooms/directory/components/RestroomCard.tsx":
+					"client/src/features/restrooms/components/PoopMeter.tsx":
 						replaceOnce(
 							repo.read(
-								"client/src/features/restrooms/directory/components/RestroomCard.tsx",
+								"client/src/features/restrooms/components/PoopMeter.tsx",
 							),
 							// biome-ignore lint/suspicious/noTemplateCurlyInString: literal JSX source
-							'role="img"\n\t\t\t\t\t\taria-label={`Rated ${rating.toFixed(1)} out of 5`}',
+							'role="img"\n\t\t\taria-label={`Rated ${rating.toFixed(1)} out of 5`}',
 							"",
 						),
 				}),

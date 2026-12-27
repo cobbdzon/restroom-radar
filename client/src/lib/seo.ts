@@ -29,7 +29,20 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
 };
 
 export function seoForPath(pathname: string): RouteSeo {
-	return ROUTE_SEO[pathname] ?? DEFAULT_SEO;
+	const route = ROUTE_SEO[pathname];
+	if (route) {
+		return route;
+	}
+	if (pathname.startsWith("/restroom/")) {
+		const restroomId = decodeURIComponent(
+			pathname.slice("/restroom/".length),
+		);
+		return {
+			title: `Restroom ${restroomId} — Restroom Radar`,
+			description: `Details, amenities, accessibility, and student ratings for restroom ${restroomId} at Mapúa Intramuros.`,
+		};
+	}
+	return DEFAULT_SEO;
 }
 
 function siteOrigin(): string {

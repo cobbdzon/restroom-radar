@@ -24,7 +24,7 @@ export function TitleBlock({ sheet, title, lede, meta = [] }: TitleBlockProps) {
 				<div className={styles.strip}>
 					<span>RR–{sheet}</span>
 					<span>Mapúa Intramuros · As-built</span>
-					<span>Sheet {sheet} / 04</span>
+					<span>Sheet {sheet} / 05</span>
 				</div>
 				<div className={styles.body}>
 					<div className={styles.titleCell}>

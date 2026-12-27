@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DirectoryRouteImport } from './routes/directory'
+import { Route as RestroomRestroomIdRouteImport } from './routes/restroom.$restroomId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const DirectoryRoute = DirectoryRouteImport.update({
   path: '/directory',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RestroomRestroomIdRoute = RestroomRestroomIdRouteImport.update({
+  id: '/restroom/$restroomId',
+  path: '/restroom/$restroomId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/directory': typeof DirectoryRoute
+  '/restroom/$restroomId': typeof RestroomRestroomIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/directory': typeof DirectoryRoute
+  '/restroom/$restroomId': typeof RestroomRestroomIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,21 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/directory': typeof DirectoryRoute
+  '/restroom/$restroomId': typeof RestroomRestroomIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/directory'
+  fullPaths:
+    '/' | '/about' | '/contact' | '/directory' | '/restroom/$restroomId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/directory'
-  id: '__root__' | '/' | '/about' | '/contact' | '/directory'
+  to: '/' | '/about' | '/contact' | '/directory' | '/restroom/$restroomId'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/directory'
+    | '/restroom/$restroomId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +83,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DirectoryRoute: typeof DirectoryRoute
+  RestroomRestroomIdRoute: typeof RestroomRestroomIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DirectoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/restroom/$restroomId': {
+      id: '/restroom/$restroomId'
+      path: '/restroom/$restroomId'
+      fullPath: '/restroom/$restroomId'
+      preLoaderRoute: typeof RestroomRestroomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +131,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DirectoryRoute: DirectoryRoute,
+  RestroomRestroomIdRoute: RestroomRestroomIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
