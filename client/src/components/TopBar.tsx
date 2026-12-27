@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, Moon, Radar, Sun, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../assets/styles/TopBar.module.css";
 
 const NAV_LINKS = [
@@ -27,6 +27,12 @@ function TopBar() {
 	const [open, setOpen] = useState(false);
 	const [theme, setTheme] = useState<Theme>(currentTheme);
 	const prevPathname = useRef(pathname);
+	const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+	const closeMenu = useCallback(() => {
+		setOpen(false);
+		menuButtonRef.current?.focus();
+	}, []);
 
 	// Close when the route changes (e.g. picking a link from the menu).
 	useEffect(() => {
@@ -42,12 +48,12 @@ function TopBar() {
 		}
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {
-				setOpen(false);
+				closeMenu();
 			}
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [open]);
+	}, [open, closeMenu]);
 
 	useEffect(() => {
 		const mq = window.matchMedia("(min-width: 64rem)");
@@ -94,10 +100,10 @@ function TopBar() {
 				<Link
 					key={link.to}
 					to={link.to}
-					className={`${styles.nav_link}${isActive ? ` ${styles.active}` : ""}`}
+					className={`${styles.navLink}${isActive ? ` ${styles.active}` : ""}`}
 					aria-current={isActive ? "page" : undefined}
 				>
-					<span className={styles.nav_index} aria-hidden="true">
+					<span className={styles.navIndex} aria-hidden="true">
 						{link.index}
 					</span>
 					{link.label}
@@ -107,13 +113,13 @@ function TopBar() {
 
 	return (
 		<div className={styles.topbar}>
-			<Link to="/" className={styles.logo_link}>
-				<span className={styles.logo_mark} aria-hidden="true">
+			<Link to="/" className={styles.logoLink}>
+				<span className={styles.logoMark} aria-hidden="true">
 					<Radar />
 				</span>
-				<span className={styles.logo_word}>
-					<span className={styles.logo_name}>Restroom Radar</span>
-					<span className={styles.logo_place}>Mapúa Intramuros · RR–01</span>
+				<span className={styles.logoWord}>
+					<span className={styles.logoName}>Restroom Radar</span>
+					<span className={styles.logoPlace}>Mapúa Intramuros · RR–01</span>
 				</span>
 			</Link>
 			<div className={styles.controls}>
@@ -134,12 +140,13 @@ function TopBar() {
 					)}
 				</button>
 				<button
+					ref={menuButtonRef}
 					type="button"
 					className={styles.hamburger}
 					aria-expanded={open}
 					aria-controls="primary-nav"
 					aria-label={open ? "Close menu" : "Open menu"}
-					onClick={() => setOpen((prev) => !prev)}
+					onClick={() => (open ? closeMenu() : setOpen(true))}
 				>
 					{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
 				</button>
@@ -150,7 +157,7 @@ function TopBar() {
 						type="button"
 						className={styles.backdrop}
 						aria-label="Close menu"
-						onClick={() => setOpen(false)}
+						onClick={closeMenu}
 					/>
 					<nav
 						id="primary-nav"

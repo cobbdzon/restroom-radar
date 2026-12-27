@@ -5,6 +5,11 @@ import { TitleBlock } from "../components/TitleBlock";
 import { buildingCounts } from "../features/restrooms/directory/directoryLogic";
 import { directoryLinkSearch } from "../features/restrooms/directory/searchParams";
 import { MOCK_RESTROOMS } from "../features/restrooms/mock";
+import {
+	DIMENSION_LABELS,
+	RATING_DIMENSIONS,
+	type RatingDimension,
+} from "../features/restrooms/types";
 
 export const Route = createFileRoute("/about")({
 	head: () => ({
@@ -20,28 +25,14 @@ const REVIEW_TOTAL = MOCK_RESTROOMS.reduce(
 	0,
 );
 
-const RATING_DIMENSIONS = [
-	{
-		name: "Cleanliness",
-		copy: "Floors, fixtures, and whether the supply table is stocked.",
-	},
-	{
-		name: "Smell",
-		copy: "Ventilation and odor, judged as soon as you reach the door.",
-	},
-	{
-		name: "Privacy",
-		copy: "Latching doors, working locks, and gaps that don't face the hall.",
-	},
-	{
-		name: "Comfort",
-		copy: "Room to move, hooks that hold a bag, and air that keeps moving.",
-	},
-	{
-		name: "Accessibility",
-		copy: "PWD stalls, grab bars, and step-free access from the corridor.",
-	},
-];
+const DIMENSION_COPY: Record<RatingDimension, string> = {
+	cleanliness: "Floors, fixtures, and whether the supply table is stocked.",
+	smell: "Ventilation and odor, judged as soon as you reach the door.",
+	privacy: "Latching doors, working locks, and gaps that don't face the hall.",
+	comfort: "Room to move, hooks that hold a bag, and air that keeps moving.",
+	accessibility:
+		"PWD stalls, grab bars, and step-free access from the corridor.",
+};
 
 function RouteComponent() {
 	return (
@@ -83,9 +74,9 @@ function RouteComponent() {
 						</p>
 						<dl className={styles.dimensionList}>
 							{RATING_DIMENSIONS.map((dimension) => (
-								<div key={dimension.name} className={styles.dimension}>
-									<dt>{dimension.name}</dt>
-									<dd>{dimension.copy}</dd>
+								<div key={dimension} className={styles.dimension}>
+									<dt>{DIMENSION_LABELS[dimension]}</dt>
+									<dd>{DIMENSION_COPY[dimension]}</dd>
 								</div>
 							))}
 						</dl>

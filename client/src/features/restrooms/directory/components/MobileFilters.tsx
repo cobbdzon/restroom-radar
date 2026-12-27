@@ -1,11 +1,17 @@
 import { Filter, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../../../../assets/styles/directory.module.css";
 import { resetFilters } from "../directoryLogic";
 import { FilterPanel, type FilterPanelProps } from "./FilterPanel";
 
 export function MobileFilters(props: FilterPanelProps) {
 	const [open, setOpen] = useState(false);
+	const fabRef = useRef<HTMLButtonElement>(null);
+
+	const closeDrawer = useCallback(() => {
+		setOpen(false);
+		fabRef.current?.focus();
+	}, []);
 
 	useEffect(() => {
 		if (!open) {
@@ -13,16 +19,17 @@ export function MobileFilters(props: FilterPanelProps) {
 		}
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {
-				setOpen(false);
+				closeDrawer();
 			}
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [open]);
+	}, [open, closeDrawer]);
 
 	return (
 		<>
 			<button
+				ref={fabRef}
 				type="button"
 				className={styles.fab}
 				aria-haspopup="dialog"
@@ -38,7 +45,7 @@ export function MobileFilters(props: FilterPanelProps) {
 						type="button"
 						className={styles.drawerBackdrop}
 						aria-label="Close filters"
-						onClick={() => setOpen(false)}
+						onClick={closeDrawer}
 					/>
 					<div
 						role="dialog"
@@ -52,7 +59,7 @@ export function MobileFilters(props: FilterPanelProps) {
 								type="button"
 								className={styles.drawerClose}
 								aria-label="Close filters"
-								onClick={() => setOpen(false)}
+								onClick={closeDrawer}
 							>
 								<X aria-hidden="true" />
 							</button>
@@ -71,7 +78,7 @@ export function MobileFilters(props: FilterPanelProps) {
 							<button
 								type="button"
 								className={`${styles.drawerFooterButton} ${styles.drawerFooterPrimary}`}
-								onClick={() => setOpen(false)}
+								onClick={closeDrawer}
 							>
 								Done
 							</button>

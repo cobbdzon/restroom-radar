@@ -281,13 +281,13 @@
 .panelDrawer .slider::-webkit-slider-thumb {
 	width: 1.5rem;
 	height: 1.5rem;
-	border-width: 3px;
+	border-width: var(--line-heavy);
 }
 
 .panelDrawer .slider::-moz-range-thumb {
 	width: 1.25rem;
 	height: 1.25rem;
-	border-width: 3px;
+	border-width: var(--line-heavy);
 }
 
 .sliderRow {

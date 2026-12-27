@@ -19,10 +19,12 @@
     "build:client": "turbo build --filter=client",
     "build:server": "turbo build --filter=server",
     "lint": "biome lint .",
-    "type-check": "turbo type-check",
-    "test": "turbo test",
+    "type-check": "turbo type-check && tsc --noEmit -p tools/tsconfig.json",
+    "test": "bun test tools",
     "postinstall": "turbo build --filter=shared --filter=server",
-    "format": "biome format . --write"
+    "format": "biome format . --write",
+    "check": "bun run lint && bun run type-check && bun run test && bun run tools/context-audit.ts --check",
+    "audit:context": "bun run tools/context-audit.ts"
   },
   "keywords": [
     "bun",

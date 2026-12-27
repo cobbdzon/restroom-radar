@@ -15,7 +15,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "dev": "bun --watch run src/index.ts & tsc --watch"
+    "dev": "bun --watch run src/index.ts & tsc --watch",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",

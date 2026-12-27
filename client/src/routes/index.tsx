@@ -22,7 +22,10 @@ import { MOCK_RESTROOMS } from "../features/restrooms/mock";
 import {
 	BUILDINGS,
 	type Building,
+	DIMENSION_LABELS,
 	GENDER_LABELS,
+	RATING_DIMENSIONS,
+	type RatingDimension,
 } from "../features/restrooms/types";
 
 export const Route = createFileRoute("/")({
@@ -36,29 +39,25 @@ const REVIEW_TOTAL = MOCK_RESTROOMS.reduce(
 	0,
 );
 
-const DIMENSIONS: { name: string; copy: string; icon: LucideIcon }[] = [
-	{
-		name: "Cleanliness",
-		copy: "Surfaces, floors, and fixtures.",
-		icon: Sparkles,
-	},
-	{ name: "Smell", copy: "Fresh air, not a warning sign.", icon: Wind },
-	{
-		name: "Privacy",
+const DIMENSION_COPY: Record<
+	RatingDimension,
+	{ copy: string; icon: LucideIcon }
+> = {
+	cleanliness: { copy: "Surfaces, floors, and fixtures.", icon: Sparkles },
+	smell: { copy: "Fresh air, not a warning sign.", icon: Wind },
+	privacy: {
 		copy: "Doors that latch and gaps that don't.",
 		icon: DoorClosed,
 	},
-	{
-		name: "Comfort",
+	comfort: {
 		copy: "Space, ventilation, and a calm minute.",
 		icon: Armchair,
 	},
-	{
-		name: "Accessibility",
+	accessibility: {
 		copy: "PWD access, grab bars, and room to move.",
 		icon: Accessibility,
 	},
-];
+};
 
 function buildingSearch(building: Building) {
 	return directoryLinkSearch({ building: [building] });
@@ -158,7 +157,8 @@ function Index() {
 										<span className={styles.topCode}>
 											{TOP_RATED[0].restroomId}
 										</span>
-										💩 {overallRating(TOP_RATED[0]).toFixed(1)}
+										<span aria-hidden="true">💩</span>{" "}
+										{overallRating(TOP_RATED[0]).toFixed(1)}
 									</span>
 								</div>
 							)}
@@ -211,13 +211,16 @@ function Index() {
 					</p>
 				</div>
 				<dl className={styles.dimensions}>
-					{DIMENSIONS.map(({ name, copy, icon: Icon }) => (
-						<div key={name} className={styles.dimension}>
-							<Icon className={styles.dimensionIcon} aria-hidden="true" />
-							<dt>{name}</dt>
-							<dd>{copy}</dd>
-						</div>
-					))}
+					{RATING_DIMENSIONS.map((dimension) => {
+						const { copy, icon: Icon } = DIMENSION_COPY[dimension];
+						return (
+							<div key={dimension} className={styles.dimension}>
+								<Icon className={styles.dimensionIcon} aria-hidden="true" />
+								<dt>{DIMENSION_LABELS[dimension]}</dt>
+								<dd>{copy}</dd>
+							</div>
+						);
+					})}
 				</dl>
 			</section>
 		</main>

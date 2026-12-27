@@ -1,51 +1,21 @@
 # Restroom Radar
 
-Curated restrooms for Mapúa University Intramuros Campus
+Curated restrooms for Mapúa University Intramuros Campus.
 
 ## Running the demo
 
-The demo is read-only and backed by client-side mock data, so it ships as a
-single container serving the built SPA. There is no API and no database.
+The demo is read-only and backed by client-side mock data, so it ships as a single nginx container serving the built SPA (no API, no database).
 
 ```sh
 docker compose up --build
 ```
 
-Then open <http://127.0.0.1:8080>.
+Open <http://127.0.0.1:8080>. The port binds to all interfaces for an upstream reverse proxy; override it with `CLIENT_PORT=3000 docker compose up --build`. TLS belongs to the proxy.
 
-The demo is published on port 8080, bound to all interfaces so an upstream
-reverse proxy can reach it over the LAN. TLS and public hosting are expected to
-be handled by that proxy, not by the container. Override the published port
-with `CLIENT_PORT`:
+## Checks
 
 ```sh
-CLIENT_PORT=3000 docker compose up --build
+bun run check
 ```
 
-## Icons
-
-This project uses [lucide-react](https://lucide.dev/icons/) for icons.
-
-Import icons in your components:
-
-```tsx
-import { ArrowRight } from "lucide-react";
-
-<button>
-	Start Exploring
-	<ArrowRight />
-</button>
-```
-
-Icons inherit the current text color via `currentColor` by default. Size and
-position them with a CSS class:
-
-```css
-.icon {
-	width: 1.25rem;
-	height: 1.25rem;
-	margin-inline-start: 0.5rem;
-}
-```
-
-Browse the full icon set at <https://lucide.dev/icons>.
+Runs Biome, workspace + tool types, executable rule tests, and the context audit. The deploy contract and client-only bundle are checked by `tools/rules/architecture.ts` and `tools/demo-build.test.ts`.
