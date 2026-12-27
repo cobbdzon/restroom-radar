@@ -616,6 +616,7 @@ export const designRules: RuleCheck[] = [
 				"--on-panel",
 				"--on-panel-muted",
 				"--on-building",
+				"--accent-on-panel",
 				"--building-main",
 				"--building-north",
 				"--building-south",

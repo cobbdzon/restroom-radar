@@ -31,6 +31,7 @@ export const DESIGN_SPEC = {
 		"--on-panel": "#edf2f1",
 		"--on-panel-muted": "#a5b6bb",
 		"--on-building": "#fbfaf5",
+		"--accent-on-panel": "#ff9aa5",
 		"--building-main": "#a6192e",
 		"--building-north": "#2b5b84",
 		"--building-south": "#8c5e00",

@@ -57,7 +57,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--accent);
+		outline: 2px solid var(--accent-on-panel);
 		outline-offset: 4px;
 	}
 }
@@ -92,7 +92,7 @@
 
 .linkCol h2 {
 	margin-bottom: 0.35rem;
-	color: var(--accent);
+	color: var(--accent-on-panel);
 	font-family: var(--font-mono);
 	font-size: 0.625rem;
 	font-weight: 500;
@@ -113,11 +113,11 @@
 		border-color 0.15s ease;
 
 	&:hover {
-		border-bottom-color: var(--accent);
+		border-bottom-color: var(--accent-on-panel);
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--accent);
+		outline: 2px solid var(--accent-on-panel);
 		outline-offset: 3px;
 	}
 }

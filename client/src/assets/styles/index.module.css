@@ -193,7 +193,7 @@
 }
 
 .quickCount {
-	color: var(--accent);
+	color: var(--accent-on-panel);
 }
 
 .quickTitle {
@@ -231,7 +231,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--accent);
+		outline: 2px solid var(--accent-on-panel);
 		outline-offset: -2px;
 	}
 }
@@ -272,7 +272,7 @@
 .buildingArrow {
 	width: 1rem;
 	height: 1rem;
-	color: var(--accent);
+	color: var(--accent-on-panel);
 	transition: translate 0.15s ease;
 }
 
@@ -299,7 +299,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	color: var(--accent);
+	color: var(--accent-on-panel);
 	font-weight: 600;
 }
 
