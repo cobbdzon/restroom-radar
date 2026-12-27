@@ -39,6 +39,7 @@ export const Route = createFileRoute("/restroom/$restroomId")({
 const TAG_ORDER = [...RESTROOM_TAGS].sort((a, b) =>
 	TAG_LABELS[a].localeCompare(TAG_LABELS[b]),
 );
+const POOP_BURST = [1, 2, 3, 4, 5, 6, 7] as const;
 
 const SCORE_TONE_CLASS = {
 	high: cardStyles.scoreHigh,
@@ -103,6 +104,7 @@ function RestroomOverview() {
 	const [displayName, setDisplayName] = useState("");
 	const [comment, setComment] = useState("");
 	const [toast, setToast] = useState<string | null>(null);
+	const [burstKey, setBurstKey] = useState(0);
 	const toastTimer = useRef<number | undefined>(undefined);
 
 	useEffect(() => {
@@ -125,6 +127,7 @@ function RestroomOverview() {
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		setToast("Demo only — this rating was not saved.");
+		setBurstKey((key) => key + 1);
 		window.clearTimeout(toastTimer.current);
 		toastTimer.current = window.setTimeout(() => setToast(null), 5000);
 	};
@@ -346,9 +349,27 @@ function RestroomOverview() {
 							/>
 						</div>
 
-						<button type="submit" className={detailStyles.submit}>
-							Submit rating
-						</button>
+						<div className={detailStyles.submitRow}>
+							<button type="submit" className={detailStyles.submit}>
+								Submit rating
+							</button>
+							{burstKey > 0 && (
+								<div
+									key={burstKey}
+									className={detailStyles.poopBurst}
+									aria-hidden="true"
+								>
+									{POOP_BURST.map((particle) => (
+										<span
+											key={particle}
+											className={detailStyles.poopParticle}
+										>
+											💩
+										</span>
+									))}
+								</div>
+							)}
+						</div>
 					</form>
 				</section>
 			</div>
