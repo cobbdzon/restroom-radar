@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Overpass:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Overpass:wght@400;500;600;700&display=swap");
 
 /* style resets */
 *,
@@ -59,8 +59,8 @@ h6 {
 }
 
 ::selection {
-	background-color: var(--gold);
-	color: var(--ink);
+	background-color: var(--accent);
+	color: var(--on-accent);
 }
 
 :focus-visible {
@@ -71,37 +71,43 @@ h6 {
 /* global rules */
 
 /*
- * The visual language borrows from campus wayfinding: painted door plates,
- * building directory boards, floor markers, and inspection sheets. Porcelain
- * tile is the ground, pine ink is the type, Mapúa cardinal and brass carry
- * the accents, and each building keeps a fixed colour from the map legend.
+ * The visual language is an as-built drawing: drafting paper, graphite
+ * linework, a single blueprint-blue annotation colour, and a monospace
+ * voice for the data a person checks while walking. Red is held back for
+ * faults and reports so it never reads as decoration.
  */
 :root {
 	color-scheme: light dark;
 
 	--font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 	--font-body: "Overpass", "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 
-	--tile: light-dark(#eef1ec, #0f1512);
-	--plate: light-dark(#fbfcf7, #18211c);
-	--plate-2: light-dark(#e4e9e2, #202b25);
-	--ink: light-dark(#17332c, #e9eee8);
-	--muted: light-dark(#56645d, #a5b2aa);
-	--line: light-dark(#c7cfc6, #33413a);
-	--line-strong: light-dark(#17332c, #e9eee8);
-	--cardinal: light-dark(#a6192e, #f06a78);
-	--cardinal-deep: #86101f;
-	--brand-fill: #a6192e;
-	--on-brand: #f7f4ec;
-	--gold: light-dark(#d99a18, #f0bd4f);
-	--panel: light-dark(#17332c, #0a100d);
-	--on-panel: #eef2ec;
-	--on-panel-muted: #a9b7ae;
-	--focus: light-dark(#a6192e, #f0bd4f);
+	--tile: light-dark(#f0efe9, #0d1519);
+	--plate: light-dark(#fbfaf5, #142026);
+	--plate-2: light-dark(#e5e7e2, #1c2c33);
+	--ink: light-dark(#15242c, #e7ecea);
+	--muted: light-dark(#56666d, #a2b0b4);
+	--line: light-dark(#c1cac9, #2c3d45);
+	--line-strong: light-dark(#15242c, #dbe5e2);
+	--accent: light-dark(#1b5c82, #78b7db);
+	--accent-strong: light-dark(#0f4566, #a4d2ef);
+	--on-accent: light-dark(#f7f5ee, #0c1a20);
+	--fault: light-dark(#b03a2e, #ef7a6b);
+	--fault-soft: light-dark(#f3e2dd, #3a211d);
+	--panel: light-dark(#12262f, #091216);
+	--panel-2: light-dark(#1a343f, #0f1d23);
+	--on-panel: #edf2f1;
+	--on-panel-muted: #a5b6bb;
+	--focus: light-dark(#1b5c82, #7cc0e6);
 
-	--radius: 2px;
+	--radius: 0px;
+	--line-hair: 1px;
+	--line-mid: 2px;
+	--line-heavy: 4px;
 	--shadow-hard: 3px 3px 0 var(--line);
-	--grid-line: color-mix(in srgb, var(--ink) 6%, transparent);
+	--grid-line: color-mix(in srgb, var(--ink) 5.5%, transparent);
+	--grid-line-major: color-mix(in srgb, var(--ink) 9%, transparent);
 
 	--space-xs: 0.25rem;
 	--space-sm: 0.5rem;
@@ -123,9 +129,15 @@ body {
 	color: var(--ink);
 	background-color: var(--tile);
 	background-image:
+		linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
 		linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
 		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-	background-size: 56px 56px;
+	background-size:
+		240px 240px,
+		240px 240px,
+		48px 48px,
+		48px 48px;
 }
 
 h1,

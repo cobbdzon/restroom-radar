@@ -1,8 +1,25 @@
 .footer {
 	margin-top: clamp(4rem, 9vw, 7rem);
-	border-top: 6px solid var(--cardinal);
+	border-top: var(--line-heavy) solid var(--ink);
 	background-color: var(--panel);
 	color: var(--on-panel);
+}
+
+.sheetStrip {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.35rem 1.5rem;
+	max-width: 76rem;
+	margin-inline: auto;
+	padding: 0.55rem clamp(1rem, 4vw, 2rem);
+	border-bottom: var(--line-hair) solid
+		color-mix(in srgb, var(--on-panel) 18%, transparent);
+	color: var(--on-panel-muted);
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
 
 .inner {
@@ -11,7 +28,7 @@
 	gap: clamp(1.5rem, 4vw, 3.5rem);
 	max-width: 76rem;
 	margin-inline: auto;
-	padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem)
+	padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem)
 		clamp(2rem, 4vw, 3rem);
 }
 
@@ -35,7 +52,7 @@
 	text-decoration: none;
 
 	&:focus-visible {
-		outline: 2px solid var(--gold);
+		outline: 2px solid var(--accent);
 		outline-offset: 4px;
 	}
 }
@@ -45,8 +62,8 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	background-color: var(--brand-fill);
-	color: var(--on-brand);
+	background-color: var(--accent);
+	color: var(--on-accent);
 }
 
 .mark svg {
@@ -70,11 +87,12 @@
 
 .linkCol h2 {
 	margin-bottom: 0.35rem;
-	font-family: var(--font-body);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	color: var(--gold);
+	color: var(--accent);
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	font-weight: 500;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
 }
 
 .linkCol a {
@@ -83,14 +101,14 @@
 	gap: 0.25rem;
 	color: var(--on-panel);
 	text-decoration: none;
-	border-bottom: 1px solid transparent;
+	border-bottom: var(--line-hair) solid transparent;
 
 	&:hover {
-		border-bottom-color: var(--gold);
+		border-bottom-color: var(--accent);
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--gold);
+		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
 }
@@ -118,9 +136,13 @@
 	max-width: 76rem;
 	margin-inline: auto;
 	padding: 1rem clamp(1rem, 4vw, 2rem) 1.5rem;
-	border-top: 1px solid color-mix(in srgb, var(--on-panel) 18%, transparent);
+	border-top: var(--line-hair) solid
+		color-mix(in srgb, var(--on-panel) 18%, transparent);
 	color: var(--on-panel-muted);
-	font-size: 0.75rem;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 }
 
 @media (max-width: 60rem) {

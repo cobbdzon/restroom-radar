@@ -2,12 +2,24 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Radar } from "lucide-react";
 import styles from "../assets/styles/footer.module.css";
 import { directoryLinkSearch } from "../features/restrooms/directory/searchParams";
+import { MOCK_RESTROOMS } from "../features/restrooms/mock";
 
 const PROJECT_URL = "https://github.com/cobbdzon/restroom-radar";
+const RESTROOM_TOTAL = MOCK_RESTROOMS.length;
+const REVIEW_TOTAL = MOCK_RESTROOMS.reduce(
+	(sum, restroom) => sum + restroom.reviewCount,
+	0,
+);
 
 function SiteFooter() {
 	return (
 		<footer className={styles.footer}>
+			<div className={styles.sheetStrip}>
+				<span>Site: Mapúa Intramuros</span>
+				<span>Restrooms: {RESTROOM_TOTAL}</span>
+				<span>Reviews: {REVIEW_TOTAL}</span>
+				<span>Rev B</span>
+			</div>
 			<div className={styles.inner}>
 				<div className={styles.brandCol}>
 					<Link to="/" className={styles.brand}>
@@ -17,8 +29,7 @@ function SiteFooter() {
 						<span>Restroom Radar</span>
 					</Link>
 					<p className={styles.blurb}>
-						Student ratings for the restrooms at Mapúa University,
-						Intramuros.
+						Student ratings for the restrooms at Mapúa University, Intramuros.
 					</p>
 				</div>
 

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import styles from "../assets/styles/TopBar.module.css";
 
 const NAV_LINKS = [
-	{ to: "/directory", label: "Directory" },
-	{ to: "/about", label: "About" },
-	{ to: "/contact", label: "Contact" },
+	{ to: "/directory", label: "Directory", index: "01" },
+	{ to: "/about", label: "About", index: "02" },
+	{ to: "/contact", label: "Contact", index: "03" },
 ] as const;
 
 type Theme = "light" | "dark";
@@ -97,6 +97,9 @@ function TopBar() {
 					className={`${styles.nav_link}${isActive ? ` ${styles.active}` : ""}`}
 					aria-current={isActive ? "page" : undefined}
 				>
+					<span className={styles.nav_index} aria-hidden="true">
+						{link.index}
+					</span>
 					{link.label}
 				</Link>
 			);
@@ -110,7 +113,7 @@ function TopBar() {
 				</span>
 				<span className={styles.logo_word}>
 					<span className={styles.logo_name}>Restroom Radar</span>
-					<span className={styles.logo_place}>Mapúa Intramuros</span>
+					<span className={styles.logo_place}>Mapúa Intramuros · RR–01</span>
 				</span>
 			</Link>
 			<div className={styles.controls}>
