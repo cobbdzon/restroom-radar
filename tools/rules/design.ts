@@ -621,9 +621,18 @@ export const designRules: RuleCheck[] = [
 					violations.push(`main.css ${name} unexpectedly uses light-dark()`);
 				}
 			}
+			if (
+				!repo
+					.read("client/index.html")
+					.includes('<meta name="color-scheme" content="light dark" />')
+			) {
+				violations.push(
+					'index.html must declare <meta name="color-scheme" content="light dark" />',
+				);
+			}
 			for (const selector of [
-				':root[data-theme="light"]',
-				':root[data-theme="dark"]',
+				':root:has(> head > meta[name="color-scheme"][content="light"])',
+				':root:has(> head > meta[name="color-scheme"][content="dark"])',
 			]) {
 				const rule = rules.find((candidate) => candidate.selector === selector);
 				if (!rule) {

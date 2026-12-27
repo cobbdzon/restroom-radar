@@ -11,15 +11,40 @@ const NAV_LINKS = [
 
 type Theme = "light" | "dark";
 
-/** The inline script in index.html applies a saved theme before first paint. */
-function currentTheme(): Theme {
-	const applied = document.documentElement.dataset.theme;
-	if (applied === "light" || applied === "dark") {
-		return applied;
-	}
+const THEME_STORAGE_KEY = "theme";
+
+function systemTheme(): Theme {
 	return window.matchMedia("(prefers-color-scheme: dark)").matches
 		? "dark"
 		: "light";
+}
+
+function storedTheme(): Theme | null {
+	try {
+		const saved = localStorage.getItem(THEME_STORAGE_KEY);
+		return saved === "light" || saved === "dark" ? saved : null;
+	} catch {
+		return null;
+	}
+}
+
+/** The inline script in index.html applies a saved theme before first paint. */
+function applyTheme(theme: Theme | null) {
+	const meta = document.querySelector<HTMLMetaElement>(
+		'meta[name="color-scheme"]',
+	);
+	meta?.setAttribute("content", theme ?? "light dark");
+}
+
+function currentTheme(): Theme {
+	const meta = document.querySelector<HTMLMetaElement>(
+		'meta[name="color-scheme"]',
+	);
+	const applied = meta?.getAttribute("content");
+	if (applied === "light" || applied === "dark") {
+		return applied;
+	}
+	return systemTheme();
 }
 
 function TopBar() {
@@ -70,24 +95,47 @@ function TopBar() {
 	// Follow the OS theme until someone picks one with the toggle.
 	useEffect(() => {
 		const mq = window.matchMedia("(prefers-color-scheme: dark)");
-		const onChange = (event: MediaQueryListEvent) => {
-			if (!document.documentElement.dataset.theme) {
-				setTheme(event.matches ? "dark" : "light");
+		const onChange = () => {
+			if (storedTheme() === null) {
+				setTheme(systemTheme());
 			}
 		};
 		mq.addEventListener("change", onChange);
 		return () => mq.removeEventListener("change", onChange);
 	}, []);
 
+	// Keep another tab's theme override in sync.
+	useEffect(() => {
+		const onStorage = (event: StorageEvent) => {
+			if (event.key !== THEME_STORAGE_KEY) {
+				return;
+			}
+			const next =
+				event.newValue === "light" || event.newValue === "dark"
+					? event.newValue
+					: null;
+			applyTheme(next);
+			setTheme(next ?? systemTheme());
+		};
+		window.addEventListener("storage", onStorage);
+		return () => window.removeEventListener("storage", onStorage);
+	}, []);
+
 	const toggleTheme = () => {
-		const next: Theme = theme === "dark" ? "light" : "dark";
-		setTheme(next);
-		document.documentElement.dataset.theme = next;
+		const target: Theme = currentTheme() === "dark" ? "light" : "dark";
+		const system = systemTheme();
 		try {
-			localStorage.setItem("theme", next);
+			if (target === system) {
+				localStorage.removeItem(THEME_STORAGE_KEY);
+				applyTheme(null);
+			} else {
+				localStorage.setItem(THEME_STORAGE_KEY, target);
+				applyTheme(target);
+			}
 		} catch {
-			// The choice still applies for this session.
+			applyTheme(target);
 		}
+		setTheme(target);
 	};
 
 	const themeAction =

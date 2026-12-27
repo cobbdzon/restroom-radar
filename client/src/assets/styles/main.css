@@ -121,11 +121,11 @@ h6 {
 	--space-lg: 1.5rem;
 }
 
-:root[data-theme="light"] {
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
 	color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
 	color-scheme: dark;
 }
 

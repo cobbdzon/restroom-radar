@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply a saved theme before first paint; otherwise follow the OS. -->
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta && (saved === "light" || saved === "dark")) {
+            meta.setAttribute("content", saved);
+          }
+        } catch {
+          /* Storage can be unavailable; fall back to the OS setting. */
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Student ratings for every restroom at Mapúa University, Intramuros. Check the building, floor, amenities, and what you're walking into."
@@ -10,19 +25,6 @@
     <meta name="theme-color" content="#a6192e" />
     <title>Restroom Radar</title>
 
-    <!-- Apply a saved theme before first paint; otherwise follow the OS. -->
-    <script>
-      (() => {
-        try {
-          const saved = localStorage.getItem("theme");
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.dataset.theme = saved;
-          }
-        } catch {
-          /* Storage can be unavailable; fall back to the OS setting. */
-        }
-      })();
-    </script>
     <link rel="icon" type="image/svg+xml" href="/radar.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
