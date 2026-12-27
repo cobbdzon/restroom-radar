@@ -293,21 +293,9 @@
 	flex: 1;
 	overflow-y: auto;
 	padding: 1.15rem;
-	scrollbar-width: thin;
-	scrollbar-color: var(--line) transparent;
+	scrollbar-color: var(--muted) transparent;
 }
 
-.drawerBody::-webkit-scrollbar {
-	width: 6px;
-}
-
-.drawerBody::-webkit-scrollbar-track {
-	background: transparent;
-}
-
-.drawerBody::-webkit-scrollbar-thumb {
-	background-color: var(--line);
-}
 
 .drawerFooter {
 	display: flex;

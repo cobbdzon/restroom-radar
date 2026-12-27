@@ -12,21 +12,9 @@
 	border: var(--line-hair) solid var(--line-strong);
 	border-top: var(--line-heavy) solid var(--line-strong);
 	background-color: var(--plate);
-	scrollbar-width: thin;
-	scrollbar-color: var(--line) transparent;
+	scrollbar-color: var(--muted) transparent;
 }
 
-.sidebar::-webkit-scrollbar {
-	width: 6px;
-}
-
-.sidebar::-webkit-scrollbar-track {
-	background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-	background-color: var(--line);
-}
 
 .sidebarHeader {
 	display: flex;
