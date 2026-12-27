@@ -4,18 +4,28 @@
 .skeletonPill,
 .skeletonSlider,
 .skeletonLine,
-.skeletonCardTop,
 .skeletonCardBottom {
 	border-radius: 0;
-	background-color: var(--plate-2);
-	background-image: linear-gradient(
-		90deg,
-		transparent 0%,
-		color-mix(in srgb, var(--plate) 65%, transparent) 50%,
-		transparent 100%
-	);
-	background-size: 200% 100%;
-	animation: shimmer 1.4s ease-in-out infinite;
+	background-color: color-mix(in oklab, var(--ink) 8%, var(--plate));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.skeletonBlock,
+	.skeletonLabel,
+	.skeletonHeader,
+	.skeletonPill,
+	.skeletonSlider,
+	.skeletonLine,
+	.skeletonCardBottom {
+		background-image: linear-gradient(
+			110deg,
+			transparent 0%,
+			color-mix(in oklab, var(--plate) 65%, transparent) 50%,
+			transparent 100%
+		);
+		background-size: 200% 100%;
+		animation: shimmer 1.4s linear infinite;
+	}
 }
 
 .sidebarSkeleton {
@@ -78,8 +88,6 @@
 	margin: -0.85rem -0.85rem 0;
 	border-radius: 0;
 	background-color: var(--line);
-	background-image: none;
-	animation: none;
 }
 
 .skeletonLine {
@@ -114,7 +122,7 @@
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (forced-colors: active) {
 	.skeletonBlock,
 	.skeletonLabel,
 	.skeletonHeader,
@@ -123,7 +131,9 @@
 	.skeletonLine,
 	.skeletonCardTop,
 	.skeletonCardBottom {
-		animation: none;
+		background-color: GrayText;
+		background-image: none;
+		forced-color-adjust: none;
 	}
 }
 

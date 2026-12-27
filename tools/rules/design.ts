@@ -67,6 +67,39 @@ function durationSeconds(value: string): number | null {
 	return match[2] === "ms" ? amount / 1000 : amount;
 }
 
+
+function prefersReducedMotionOptIn(css: string): boolean {
+	const marker = "@media (prefers-reduced-motion: no-preference)";
+	const markerIndex = css.indexOf(marker);
+	if (markerIndex === -1) {
+		return false;
+	}
+	const open = css.indexOf("{", markerIndex);
+	if (open === -1) {
+		return false;
+	}
+	let depth = 0;
+	let end = -1;
+	for (let index = open; index < css.length; index += 1) {
+		if (css[index] === "{") {
+			depth += 1;
+		} else if (css[index] === "}") {
+			depth -= 1;
+			if (depth === 0) {
+				end = index;
+				break;
+			}
+		}
+	}
+	if (end === -1) {
+		return false;
+	}
+	const block = css.slice(open, end + 1);
+	const allAnimations = css.match(/\banimation\s*:/g)?.length ?? 0;
+	const scopedAnimations = block.match(/\banimation\s*:/g)?.length ?? 0;
+	return scopedAnimations > 0 && scopedAnimations === allAnimations;
+}
+
 export const designRules: RuleCheck[] = [
 	{
 		id: "design.tokens",
@@ -997,9 +1030,10 @@ export const designRules: RuleCheck[] = [
 					const hasReduced =
 						/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(css);
 					const disablesAnimation = /animation\s*:\s*none/.test(css);
-					if (!hasReduced || !disablesAnimation) {
+					const optIns = prefersReducedMotionOptIn(css);
+					if ((!hasReduced || !disablesAnimation) && !optIns) {
 						violations.push(
-							`${file}: animated surface must disable animation under prefers-reduced-motion`,
+							`${file}: animated surface must respect prefers-reduced-motion`,
 						);
 					}
 				}

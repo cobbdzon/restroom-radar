@@ -7,7 +7,12 @@ const SKELETON_CARD_KEYS = Array.from(
 
 export function SidebarSkeleton() {
 	return (
-		<div className={styles.sidebarSkeleton} aria-hidden="true">
+		<div
+		className={styles.sidebarSkeleton}
+		aria-hidden="true"
+		aria-busy="true"
+		inert
+	>
 			<div className={styles.skeletonHeader} />
 			<div className={styles.skeletonLabel} />
 			<div className={styles.skeletonBlock} />
@@ -32,7 +37,12 @@ export function SidebarSkeleton() {
 export function GridSkeleton({ count = 4 }: { count?: number }) {
 	const keys = SKELETON_CARD_KEYS.slice(0, count);
 	return (
-		<div className={styles.gridSkeleton} aria-hidden="true">
+		<div
+			className={styles.gridSkeleton}
+			aria-hidden="true"
+			aria-busy="true"
+			inert
+		>
 			{keys.map((key) => (
 				<div key={key} className={styles.skeletonCard}>
 					<div className={styles.skeletonCardTop} />
