@@ -262,6 +262,8 @@ export function FilterPanel({
 				<label className={styles.toggleRow}>
 					<input
 						type="checkbox"
+						role="switch"
+						aria-checked={search.pwd}
 						className={styles.toggleInput}
 						checked={search.pwd}
 						onChange={(event) => onChange({ pwd: event.target.checked })}
