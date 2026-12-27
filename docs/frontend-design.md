@@ -8,7 +8,7 @@ Restroom Radar is an **as-built drawing** of a campus: drafting paper, graphite 
 
 1. **Keep the structure.** Navigation, routes, flows, and data stay put. Redesign the sheet, not the building.
 2. **Draft the components.** Cards are ruled panels with square corners. Page headers are title blocks. Dividers use the line-weight scale.
-3. **Redline only problems.** Red is reserved for closures, faults, and reports. It is never a brand or action accent.
+3. **Mapúa red accents.** The brand and action accent is Mapúa red; the separate fault tone stays reserved for closures, faults, and reports.
 4. **Annotate real data.** Missing information reads `Unknown` (or `—` while loading); never invent a value.
 5. **Speed comes first.** No drafting detail may slow someone looking for the nearest open restroom.
 

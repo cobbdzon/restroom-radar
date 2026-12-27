@@ -72,9 +72,9 @@ h6 {
 
 /*
  * The visual language is an as-built drawing: drafting paper, graphite
- * linework, a single blueprint-blue annotation colour, and a monospace
- * voice for the data a person checks while walking. Red is held back for
- * faults and reports so it never reads as decoration.
+ * linework, Mapúa red as the single annotation accent, and a monospace
+ * voice for the data a person checks while walking. The fault tone stays
+ * reserved for closures, faults, and reports.
  */
 :root {
 	color-scheme: light dark;
@@ -90,16 +90,22 @@ h6 {
 	--muted: light-dark(#56666d, #a2b0b4);
 	--line: light-dark(#c1cac9, #2c3d45);
 	--line-strong: light-dark(#15242c, #dbe5e2);
-	--accent: light-dark(#1b5c82, #78b7db);
-	--accent-strong: light-dark(#0f4566, #a4d2ef);
-	--on-accent: light-dark(#f7f5ee, #0c1a20);
+	--accent: light-dark(#a6192e, #ff8f9b);
+	--accent-strong: light-dark(#7d1122, #ffc4ca);
+	--on-accent: light-dark(#fbfaf5, #1a0608);
 	--fault: light-dark(#b03a2e, #ef7a6b);
 	--fault-soft: light-dark(#f3e2dd, #3a211d);
 	--panel: light-dark(#12262f, #091216);
 	--panel-2: light-dark(#1a343f, #0f1d23);
 	--on-panel: #edf2f1;
 	--on-panel-muted: #a5b6bb;
-	--focus: light-dark(#1b5c82, #7cc0e6);
+	--on-building: #fbfaf5;
+	--building-main: #a6192e;
+	--building-north: #2b5b84;
+	--building-south: #8c5e00;
+	--building-west: #2f6b4f;
+	--scrim: light-dark(oklch(0 0 0 / 0.45), oklch(0 0 0 / 0.65));
+	--focus: light-dark(#a6192e, #ff9aa5);
 
 	--radius: 0px;
 	--line-hair: 1px;

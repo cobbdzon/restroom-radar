@@ -221,7 +221,7 @@
 .buildingPill.selected {
 	border-color: var(--building);
 	background-color: var(--building);
-	color: #fff;
+	color: var(--on-building);
 }
 
 .pillDot {
@@ -232,7 +232,7 @@
 }
 
 .buildingPill.selected .pillDot {
-	background-color: #fff;
+	background-color: var(--on-building);
 }
 
 .pillCount {

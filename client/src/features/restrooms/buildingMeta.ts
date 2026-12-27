@@ -9,8 +9,8 @@ export const BUILDING_META: Record<
 	Building,
 	{ label: string; color: string; short: string }
 > = {
-	Main: { label: "Main Building", short: "Main", color: "#a6192e" },
-	North: { label: "North Building", short: "North", color: "#2b5b84" },
-	South: { label: "South Building", short: "South", color: "#8c5e00" },
-	West: { label: "West Building", short: "West", color: "#2f6b4f" },
+	Main: { label: "Main Building", short: "Main", color: "var(--building-main)" },
+	North: { label: "North Building", short: "North", color: "var(--building-north)" },
+	South: { label: "South Building", short: "South", color: "var(--building-south)" },
+	West: { label: "West Building", short: "West", color: "var(--building-west)" },
 };

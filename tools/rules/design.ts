@@ -93,8 +93,8 @@ export const designRules: RuleCheck[] = [
 				apply: (repo) => ({
 					"client/src/assets/styles/main.css": replaceOnce(
 						repo.read("client/src/assets/styles/main.css"),
-						"--accent: light-dark(#1b5c82, #78b7db);",
-						"--accent: light-dark(#0055ff, #78b7db);",
+						"--accent: light-dark(#a6192e, #ff8f9b);",
+						"--accent: light-dark(#0055ff, #ff8f9b);",
 					),
 				}),
 			},
@@ -183,20 +183,9 @@ export const designRules: RuleCheck[] = [
 				for (const rule of rules) {
 					for (const [property, value] of Object.entries(rule.declarations)) {
 						for (const hex of value.match(/#[0-9a-f]{3,8}\b/gi) ?? []) {
-							const lowered = hex.toLowerCase();
-							if (
-								!DESIGN_SPEC.allowedRawHexInModules.includes(lowered as "#fff")
-							) {
-								violations.push(
-									`${file} ${rule.selector} ${property}: raw hex ${hex}`,
-								);
-							} else if (
-								!DESIGN_SPEC.allowedWhiteHexSelectors.test(rule.selector)
-							) {
-								violations.push(
-									`${file} ${rule.selector} ${property}: #fff is only allowed on building marks/pills`,
-								);
-							}
+							violations.push(
+								`${file} ${rule.selector} ${property}: raw hex ${hex}`,
+							);
 						}
 					}
 				}
@@ -590,7 +579,15 @@ export const designRules: RuleCheck[] = [
 			if (!root) {
 				return ["main.css :root missing"];
 			}
-			const fixedTokens = new Set(["--on-panel", "--on-panel-muted"]);
+			const fixedTokens = new Set([
+				"--on-panel",
+				"--on-panel-muted",
+				"--on-building",
+				"--building-main",
+				"--building-north",
+				"--building-south",
+				"--building-west",
+			]);
 			for (const [name, value] of Object.entries(root.declarations)) {
 				if (!name.startsWith("--")) {
 					continue;
@@ -612,6 +609,7 @@ export const designRules: RuleCheck[] = [
 						"--fault-soft",
 						"--panel",
 						"--panel-2",
+						"--scrim",
 						"--focus",
 					].includes(name)
 				) {
@@ -709,7 +707,7 @@ export const designRules: RuleCheck[] = [
 				apply: (repo) => ({
 					"client/src/features/restrooms/buildingMeta.ts": replaceOnce(
 						repo.read("client/src/features/restrooms/buildingMeta.ts"),
-						'color: "#2b5b84"',
+						'color: "var(--building-north)"',
 						'color: "#0055ff"',
 					),
 				}),
